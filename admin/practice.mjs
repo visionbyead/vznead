@@ -50,9 +50,9 @@ http.createServer(async (q, r) => {
   } catch (e) { console.error(q.method, q.url, e.message.slice(0, 300)); send({ message: 'Server Error' }, 500); }
 }).listen(4191, '127.0.0.1');
 
-const adm = path.join(root, 'dist/admin'); const make = () => buildAdmin(adm, ' http://localhost:4191 http://localhost:4192'); make(); let t; fs.watch(path.join(root, 'admin/app'), () => { clearTimeout(t); t = setTimeout(make, 200); });
+const adm = path.join(root, 'dist/admin'); const make = () => buildAdmin(adm, ' http://localhost:4191 http://localhost:4192 http://localhost:4193'); make(); let t; fs.watch(path.join(root, 'admin/app'), () => { clearTimeout(t); t = setTimeout(make, 200); });
 const api = (await import('./functions/api.mjs')).default;
 const head = Object.fromEntries(fs.readFileSync(path.join(adm, '_headers'), 'utf8').split('\n').filter(l => l.startsWith('  ')).map(l => l.trim().split(/: (.*)/s).slice(0, 2)));
 serve(adm, 4190, { extra: head, first: async (q, r) => { if (!q.url.startsWith('/api/')) return false; const a = await api(new Request('http://localhost:4190'+q.url, { method: q.method, headers: q.headers })); r.writeHead(a.status, { ...Object.fromEntries(a.headers), 'set-cookie': a.headers.getSetCookie() }); r.end(Buffer.from(await a.arrayBuffer())); return true; } });
-serve(path.join(SITE, 'dist/main'), 4192, { extra: { 'access-control-allow-origin': '*' } }); serve(path.join(SITE, 'dist/agency'), 4193);
+serve(path.join(SITE, 'dist/main'), 4192, { extra: { 'access-control-allow-origin': '*' } }); serve(path.join(SITE, 'dist/agency'), 4193, { extra: { 'access-control-allow-origin': '*' } });
 console.log('VZN.EAD Admin, practice: http://localhost:4190');
