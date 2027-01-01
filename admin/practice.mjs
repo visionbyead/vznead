@@ -11,7 +11,8 @@ try { process.env.UMAMI_SHARE = fs.readFileSync(path.join(P, 'stats.txt'), 'utf8
 const env = { ...process.env, GIT_DIR: R, GIT_AUTHOR_NAME: 'Practice', GIT_AUTHOR_EMAIL: 'practice@example.com', GIT_COMMITTER_NAME: 'Practice', GIT_COMMITTER_EMAIL: 'practice@example.com', GIT_CONFIG_GLOBAL: '/dev/null' };
 const git = (a, o = {}) => execFileSync('git', a, { maxBuffer: 1e9, ...o, env: { ...env, ...o.env } }), txt = (...a) => git(a).toString().trim();
 if (process.argv.includes('--fresh')) fs.rmSync(P, { recursive: true, force: true });
-if (!fs.existsSync(R)) { fs.mkdirSync(P, { recursive: true }); git(['init', '-q', '--bare', '-b', 'main', R]); const w = { GIT_WORK_TREE: root, GIT_INDEX_FILE: path.join(P, 'i') }; git(['add', 'content', 'src', 'build.mjs'], { env: w, cwd: root }); const t = git(['write-tree'], { env: w }).toString().trim(); git(['update-ref', 'refs/heads/main', txt('commit-tree', t, '-m', 'Practice copy')]); }
+if (!fs.existsSync(R)) { fs.mkdirSync(P, { recursive: true }); git(['init', '-q', '--bare', '-b', 'main', R]); const w = { GIT_WORK_TREE: root, GIT_INDEX_FILE: path.join(P, 'i') }; git(['add', 'content', 'src', 'build.mjs'], { env: w, cwd: root }); const at = JSON.parse(fs.readFileSync(path.join(root, 'content/site/site.json'), 'utf8')); at.filmsAt = 'http://localhost:4194'; const b = git(['hash-object', '-w', '--stdin'], { input: JSON.stringify(at, null, 2)+'\n' }).toString().trim(); git(['update-index', '--cacheinfo', `100644,${b},content/site/site.json`], { env: w, cwd: root });
+  const t = git(['write-tree'], { env: w }).toString().trim(); git(['update-ref', 'refs/heads/main', txt('commit-tree', t, '-m', 'Practice copy')]); }
 
 // the practice Netlify: takes the newest version, builds both sites
 const bases = { main: 'http://localhost:4192', agency: 'http://localhost:4193' }; let busy = false, again = false;
@@ -53,9 +54,11 @@ http.createServer(async (q, r) => {
   } catch (e) { console.error(q.method, q.url, e.message.slice(0, 300)); send({ message: 'Server Error' }, 500); }
 }).listen(4191, '127.0.0.1');
 
-const adm = path.join(root, 'dist/admin'); const make = () => buildAdmin(adm, ' http://localhost:4191 http://localhost:4192 http://localhost:4193'); make(); let t; fs.watch(path.join(root, 'admin/app'), () => { clearTimeout(t); t = setTimeout(make, 200); });
+const adm = path.join(root, 'dist/admin'); const make = () => buildAdmin(adm, ' http://localhost:4191 http://localhost:4192 http://localhost:4193 http://localhost:4194'); make(); let t; fs.watch(path.join(root, 'admin/app'), () => { clearTimeout(t); t = setTimeout(make, 200); });
 const api = (await import('./functions/api.mjs')).default;
 const head = Object.fromEntries(fs.readFileSync(path.join(adm, '_headers'), 'utf8').split('\n').filter(l => l.startsWith('  ')).map(l => l.trim().split(/: (.*)/s).slice(0, 2)));
 serve(adm, 4190, { extra: head, first: async (q, r) => { if (!q.url.startsWith('/api/')) return false; const a = await api(new Request('http://localhost:4190'+q.url, { method: q.method, headers: q.headers })); r.writeHead(a.status, { ...Object.fromEntries(a.headers), 'set-cookie': a.headers.getSetCookie() }); r.end(Buffer.from(await a.arrayBuffer())); return true; } });
 serve(path.join(SITE, 'dist/main'), 4192, { extra: { 'access-control-allow-origin': '*' } }); serve(path.join(SITE, 'dist/agency'), 4193, { extra: { 'access-control-allow-origin': '*' } });
+// the practice Cloudflare: the real film code, with storage on this computer
+const WR = path.join(root, 'cloud/node_modules/.bin/wrangler'); if (fs.existsSync(WR)) { const c = spawn(WR, ['dev', '--local', '--port', '4194', '--ip', '127.0.0.1', '--show-interactive-dev-session=false', '--persist-to', path.join(P, 'films'), '--var', 'OWNER:practice', '--var', 'ADMIN:http://localhost:4190', '--var', 'GITHUB_API:'+GH], { cwd: path.join(root, 'cloud'), stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } }); process.on('exit', () => c.kill()); ['SIGINT', 'SIGTERM'].forEach(x => process.on(x, () => process.exit())); } else console.log('Full films are off in practice: Wrangler is not installed in the cloud folder');
 console.log('VZN.EAD Admin, practice: http://localhost:4190');

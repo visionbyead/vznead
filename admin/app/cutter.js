@@ -61,7 +61,7 @@ window.cutter = (root, s, { icons: IC, calm, done, leave, say, keep }) => {
   };
 
   const base = s.name.replace(/\.[^.]+$/, '');
-  const cutClip = async (parts, name, tick, { wide = 1280, mbps = MBPS, thumb = false } = {}) => { const r = await window.encodeClip(s.url, parts, { wide, mbps, tick, stopped: () => stop || !run }); return { name: `${base} ${name}.mp4`, blob: r.blob, video: true, thumb, w: r.w, h: r.h }; };
+  const cutClip = async (parts, name, tick, { wide = 1280, mbps = MBPS, thumb = false } = {}) => { const r = await window.encodeClip(s.url, parts, { file: s.file, wide, mbps, tick, stopped: () => stop || !run }); return { name: `${base} ${name}.mp4`, blob: r.blob, video: true, thumb, w: r.w, h: r.h }; };
   const cutImg = async (t, n) => { const f = await frame(t, Math.min(s.w, 1920)); if (!f) throw Error('That image could not be read.'); const r = await window.picture(f, 1920); return { name: `${base} image ${n}.webp`, blob: r.blob, video: false, w: r.w, h: r.h }; };
   const go = async () => {
     busy = true; stop = false; v.pause(); root.classList.add('busy'); const jobs = s.clips.length+s.imgs.length+(s.cuts.length ? 1 : 0), out = []; let n = 0;

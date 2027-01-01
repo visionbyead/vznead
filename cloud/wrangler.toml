@@ -5,3 +5,8 @@ workers_dev = true
 [[r2_buckets]]
 binding = "FILMS"
 bucket_name = "vznead-films"
+# who may add films, and from where
+[vars]
+OWNER = "visionbyead"
+REPO = "visionbyead/vznead"
+ADMIN = "https://admin.visionbyead.com"
