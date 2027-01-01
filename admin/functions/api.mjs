@@ -47,5 +47,9 @@ export default async q => {
     for (const n of ['maxresdefault', 'sddefault', 'hqdefault']) { const r = await fetch(`https://i.ytimg.com/vi/${id}/${n}.jpg`); if (r.ok) return new Response(await r.arrayBuffer(), { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=3600' } }); }
     return json({ error: 'none' }, 404);
   }
+  if (at === 'title' && q.method === 'GET') {
+    const id = u.searchParams.get('id') || ''; if (!read(q, 'vzn_key')) return json({ error: 'signin' }, 401); if (!/^[\w-]{11}$/.test(id)) return json({ error: 'id' }, 400);
+    const r = await fetch('https://www.youtube.com/oembed?format=json&url=https://youtu.be/'+id).catch(() => null), j = r && r.ok ? await r.json().catch(() => ({})) : {}; return json({ title: String(j.title || '').slice(0, 200) });
+  }
   return json({ error: 'nothing here' }, 404);
 };

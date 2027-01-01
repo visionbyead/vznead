@@ -8,7 +8,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'skip-'));
 const made = ref => {
   const dir = path.join(tmp, ref); fs.mkdirSync(dir); const tar = path.join(tmp, ref+'.tar'), env = { ...process.env, NETLIFY: 'true', SITE, COMMIT_REF: '' };
   execFileSync('git', ['archive', '-o', tar, ref, 'build.mjs', 'static.mjs', 'netlify.toml', 'src', 'admin', 'content']); execFileSync('tar', ['-xf', tar, '-C', dir]); execFileSync(process.execPath, ['build.mjs'], { cwd: dir, env, stdio: 'ignore' });
-  const out = path.join(dir, 'dist/live'), h = createHash('sha1'), add = (base, d) => { for (const f of fs.readdirSync(path.join(base, d), { recursive: true }).sort()) { const p = path.join(base, d, f); if (f !== 'version.json' && fs.statSync(p).isFile()) h.update(f).update(fs.readFileSync(p)); } };
+  const out = path.join(dir, 'dist/live'), h = createHash('sha1'), add = (base, d) => { for (const f of fs.readdirSync(path.join(base, d), { recursive: true }).sort()) { const p = path.join(base, d, f); if (f !== 'version.json' && f !== 'sizes.json' && fs.statSync(p).isFile()) h.update(f).update(fs.readFileSync(p)); } };
   add(out, '.'); if (SITE === 'admin') add(dir, 'admin/functions'); h.update(fs.readFileSync(path.join(dir, 'netlify.toml'))); return h.digest('hex');
 };
 let same = false; try { same = made(was) === made(now); } catch (e) { fs.rmSync(tmp, { recursive: true, force: true }); build('the versions could not be compared'); }

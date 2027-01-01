@@ -1,0 +1,10 @@
+// Runs inside the preview only, before the site's own script. Forms do not send, and YouTube plays in its own frame, so no outside code runs inside the admin.
+document.addEventListener('submit', e => { e.preventDefault(); e.stopImmediatePropagation(); const s = e.target.querySelector('.st'); if (s) s.textContent = 'This is the preview, so nothing was sent.'; }, true);
+window.YT = { Player: function (id, { host, videoId, playerVars, events }) {
+  const f = document.createElement('iframe'); let t = 0, len = 0, ok = false, last = null, iv;
+  const post = m => f.contentWindow && f.contentWindow.postMessage(JSON.stringify(m), host), run = (func, ...args) => post({ event: 'command', func, args }), state = s => { if (s != null && s !== last) { last = s; events.onStateChange && events.onStateChange({ data: s }); } };
+  const hear = e => { if (e.source !== f.contentWindow || e.origin !== host) return; let d; try { d = JSON.parse(e.data); } catch { return; } const i = d.info; if (!ok) { ok = true; clearInterval(iv); run('addEventListener', 'onStateChange'); run('addEventListener', 'onError'); setTimeout(() => events.onReady && events.onReady()); }
+    if (d.event === 'onError') return events.onError && events.onError(); if (d.event === 'onStateChange') state(i); else if (i && typeof i === 'object') { if (i.currentTime != null) t = i.currentTime; if (i.duration) len = i.duration; state(i.playerState); } };
+  addEventListener('message', hear); f.id = id; f.allow = 'autoplay; encrypted-media; fullscreen'; f.style.border = 0; f.width = f.height = '100%'; f.src = `${host}/embed/${videoId}?${new URLSearchParams({ ...playerVars, enablejsapi: 1 })}`; f.onload = () => { iv = setInterval(() => post({ event: 'listening', id, channel: 'widget' }), 250); }; document.getElementById(id).replaceWith(f);
+  Object.assign(this, { playVideo: () => run('playVideo'), pauseVideo: () => run('pauseVideo'), mute: () => run('mute'), unMute: () => run('unMute'), seekTo: (s, a) => { t = s; run('seekTo', s, a); }, getCurrentTime: () => t, getDuration: () => len, destroy: () => { clearInterval(iv); removeEventListener('message', hear); f.remove(); } });
+} };
