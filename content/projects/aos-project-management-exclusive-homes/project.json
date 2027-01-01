@@ -1,0 +1,37 @@
+{
+  "title": "AOS Project Management, Exclusive Homes",
+  "order": 45,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Editing"
+  ],
+  "credits": {
+    "Client": "AOS Project Management"
+  },
+  "about": "A 105-second film introducing Exclusive Homes, Ajiwe, a housing development by AOS Project Management and LSDPC.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e1912",
+  "films": [
+    {
+      "instagram": "DhaEQ2phuIN",
+      "uploaded": "2026-12-26",
+      "away": true
+    }
+  ],
+  "selects": [],
+  "made": "mydjoot9orn",
+  "agency": [
+    {
+      "kind": "social",
+      "film": 0
+    }
+  ],
+  "home": "agency-only"
+}

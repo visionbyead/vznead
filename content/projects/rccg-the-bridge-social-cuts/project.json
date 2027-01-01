@@ -1,0 +1,58 @@
+{
+  "title": "RCCG The Bridge Social Cuts",
+  "order": 47,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Editing"
+  ],
+  "credits": {
+    "Client": "RCCG The Bridge"
+  },
+  "about": "Short social cuts for the church: a praise party, a Sunday service and its fifth anniversary.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#040f1e",
+  "films": [
+    {
+      "instagram": "Ddv4QDCh3Zm",
+      "uploaded": "2026-09-26",
+      "title": "Fifth anniversary",
+      "still": "film-1.webp"
+    },
+    {
+      "instagram": "DQUKvW4jHFB",
+      "uploaded": "2025-10-27",
+      "title": "Sunday service",
+      "still": "film-2.webp"
+    },
+    {
+      "instagram": "DKVgK50oSGX",
+      "uploaded": "2025-05-31",
+      "title": "June praise party",
+      "still": "film-3.webp"
+    }
+  ],
+  "selects": [],
+  "made": "mydjotxbpvd",
+  "agency": [
+    {
+      "kind": "social",
+      "film": 0
+    },
+    {
+      "kind": "social",
+      "film": 1
+    },
+    {
+      "kind": "social",
+      "film": 2
+    }
+  ],
+  "home": "agency-only"
+}

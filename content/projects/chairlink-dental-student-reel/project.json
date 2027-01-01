@@ -1,0 +1,36 @@
+{
+  "title": "ChairLink Dental Student Reel",
+  "order": 46,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Editing"
+  ],
+  "credits": {
+    "Client": "ChairLink"
+  },
+  "about": "A 96-second reel following a dental student from 7:30am to midnight, and how ChairLink helps.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e1b1e",
+  "films": [
+    {
+      "instagram": "DVbpq0LDyY9",
+      "uploaded": "2026-03-03"
+    }
+  ],
+  "selects": [],
+  "made": "mydjorzskxd",
+  "agency": [
+    {
+      "kind": "social",
+      "film": 0
+    }
+  ],
+  "home": "agency-only"
+}

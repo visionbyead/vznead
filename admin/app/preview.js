@@ -4,7 +4,7 @@ window.sitePreview = (() => {
   // pictures made for a preview are kept, so the next preview, and the update itself, do not make them again
   const made = new WeakMap(), pic = window.picture, yt = new Map(), still = window.gh.still;
   window.picture = (src, max, o = {}) => { if (!(src instanceof Blob)) return pic(src, max, o); const k = JSON.stringify([max, o]), m = made.get(src) || made.set(src, new Map()).get(src); if (!m.has(k)) { const p = pic(src, max, o); m.set(k, p); p.catch(() => m.delete(k)); } return m.get(k); };
-  window.gh.still = id => { if (!yt.has(id)) { const p = still(id); yt.set(id, p); p.catch(() => yt.delete(id)); } return yt.get(id); };
+  window.gh.still = (id, ig) => { const k = (ig ? 'ig:' : '')+id; if (!yt.has(k)) { const p = still(id, ig); yt.set(k, p); p.catch(() => yt.delete(k)); } return yt.get(k); };
 
   // every open admin tab has its own address for previews, so two tabs never mix
   const ME = '/preview/'+Math.random().toString(36).slice(2, 10);
@@ -28,7 +28,7 @@ window.sitePreview = (() => {
     // once to see which files it needs the size of, and again when they are all known
     for (let n = 0; n < 5; n++) { want.clear(); H.clear(); for (const s of ['main', 'agency']) for (const p of mod.pages({ which: s, site: now.site, projects, bases, media: at0, asset, has: p => !!now.files[p], size, local: true })) H.set(`${ME}/${s}${p.url}`, p.html.replace(/(<a\b[^>]*?\shref=")\/(?!\/|preview\/)/g, `$1${ME}/${s}/`).replace(/<script>[\s\S]*?<\/script>/g, '').replace('<script src="/mosaic.js"', '<script src="/preview-page.js" defer></script><script src="/mosaic.js"')); if (!want.size) break; await some(want, 6, async p => { const z = mod.measure(new Uint8Array(await (await grab(p)).arrayBuffer())); known.set(p, z); if (!F.has(p)) sizes.set(now.files[p], z); }); }
     // the pages may only run our own code, and cannot send anything
-    const at = now.site.filmsAt ? ' '+new URL(now.site.filmsAt).origin : ''; csp = `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self'${at}; connect-src 'self'; frame-src https://www.youtube-nocookie.com; form-action 'none'; base-uri 'none'; frame-ancestors 'self'`;
+    const at = now.site.filmsAt ? ' '+new URL(now.site.filmsAt).origin : ''; csp = `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self'${at}; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.instagram.com; form-action 'none'; base-uri 'none'; frame-ancestors 'self'`;
     html = H; fresh = F; films = V; return l.length;
   };
   const answer = async p => {

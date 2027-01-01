@@ -44,6 +44,8 @@ export default async q => {
   }
   if (at === 'still' && q.method === 'GET') {
     const id = u.searchParams.get('id') || ''; if (!read(q, 'vzn_key')) return json({ error: 'signin' }, 401); if (!/^[\w-]{11}$/.test(id)) return json({ error: 'id' }, 400);
+    if (u.searchParams.get('from') === 'instagram') { // the picture of a public post
+      const r = await fetch(`https://www.instagram.com/p/${id}/media/?size=l`, { headers: { 'user-agent': 'Mozilla/5.0' } }).catch(() => null); if (r && r.ok && /^image\//.test(r.headers.get('content-type') || '')) return new Response(await r.arrayBuffer(), { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=3600' } }); return json({ error: 'none' }, 404); }
     for (const n of ['maxresdefault', 'sddefault', 'hqdefault']) { const r = await fetch(`https://i.ytimg.com/vi/${id}/${n}.jpg`); if (r.ok) return new Response(await r.arrayBuffer(), { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=3600' } }); }
     return json({ error: 'none' }, 404);
   }

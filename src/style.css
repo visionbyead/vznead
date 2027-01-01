@@ -149,3 +149,5 @@ html.ld{overflow:hidden}#load{visibility:hidden}html.ld #load{visibility:visible
 @media(max-width:700px){.rw.up{flex-direction:row;gap:10px}.rw.up>*{flex:1 1 0;width:auto}}
 /* the agency's name sits under the logo */
 .ag .hm{flex-direction:column;align-items:flex-start;gap:5px;font-size:16px;line-height:1}.ag .hm span{padding-left:2px}
+.rs.igf{width:min(400px,100%);height:min(86vh,604px);aspect-ratio:auto;background:#fff}.igf iframe{display:block;width:100%;height:100%;border:0}@media(max-width:700px){.rs.igf{width:min(340px,100%);height:480px;margin:0}.rp:has(.igf){align-content:safe center;overflow-y:auto}#ov:has(.igf) .x{top:10px}}
+.iga,.iga img{display:block;width:100%;height:100%}.iga img{object-fit:cover}.iga span{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:13px 20px;border-radius:99px;color:#fff;font-weight:500;white-space:nowrap}

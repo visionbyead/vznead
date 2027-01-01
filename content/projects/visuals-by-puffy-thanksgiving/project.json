@@ -20,14 +20,7 @@
   "films": [
     {
       "video": "visuals-by-puffy-thanksgiving.mp4",
-      "uploaded": "2027-01-01",
-      "title": "Thanksgiving recap"
-    },
-    {
-      "video": "visuals-by-puffy-thanksgiving-mydillvr.mp4",
-      "uploaded": "2027-01-01",
-      "still": "film-2.webp",
-      "title": "Thanksgiving recap"
+      "uploaded": "2027-01-01"
     }
   ],
   "selects": [
@@ -39,10 +32,6 @@
     {
       "kind": "events",
       "film": 0
-    },
-    {
-      "kind": "events",
-      "film": 1
     }
   ],
   "home": "agency-only"

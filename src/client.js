@@ -82,17 +82,21 @@ const liquid = () => {
   });
 };
 
-// social reels: our own upright player, silent here. With an Instagram link it can send people to the version with sound
+// social reels: our own upright player, silent here. With an Instagram link it can send people to the version with sound.
+// Videos that only live on Instagram (ig:...) play in the same player, in Instagram's own frame, which is only loaded when someone opens it
 const reelPlayer = btn => {
-  close(); last = document.activeElement; const a = [...app.querySelectorAll('[data-reelp]')].map(b => b.dataset); let i = [...app.querySelectorAll('[data-reelp]')].indexOf(btn);
+  close(); last = document.activeElement; const id = b => b.dataset.reelp || b.dataset.play, all = new Map(); app.querySelectorAll('.E [data-reelp],.E [data-play^="ig:"],.fm [data-play^="ig:"],[data-play^="ig:"]').forEach(b => all.has(id(b)) || all.set(id(b), b.dataset)); const a = [...all.values()]; let i = [...all.keys()].indexOf(id(btn));
   ov.innerHTML = `<button class="gl dk x">${IC.back}Close</button><div class="rp"><button class="gl dk rn" data-s="-1" aria-label="Previous">${IC.back}</button><div class="rs"><video playsinline muted loop></video><button class="hit" aria-label="Play or pause"></button><div class="rb"><i></i></div></div><button class="gl dk rn nx" data-s="1" aria-label="Next">${IC.back}</button><div class="ri"><h3></h3><p></p><a class="b k ig" target="_blank" rel="noopener">${IC.ig}Watch with sound</a></div></div>`;
-  ov.classList.add('on'); document.body.style.overflow = 'hidden'; const q = s => ov.querySelector(s), v = q('video');
-  const show = () => { q('.rs').style.setProperty('--a', a[i].a || .5625); q('.rs').classList.toggle('sw', a[i].a > 1); v.src = a[i].reelp; v.play().catch(() => {}); q('.ri h3').textContent = a[i].name; q('.ri p').textContent = `${a[i].t}, ${i+1} of ${a.length}`; q('.ig').hidden = !a[i].ig; if (a[i].ig) q('.ig').href = a[i].ig; };
+  ov.classList.add('on'); document.body.style.overflow = 'hidden'; const q = s => ov.querySelector(s); let v;
+  const fr = q('.rs').innerHTML; let vid = true;
+  const show = () => { const g = /^ig:([\w-]+)(:away)?/.exec(a[i].play || ''); q('.rs').classList.toggle('igf', !!g && !g[2]); if (g) q('.rs').classList.remove('sw');
+    if (g) { vid = false; const to = `https://www.instagram.com/p/${g[1]}/`; q('.rs').innerHTML = g[2] ? `<a class="iga" href="${to}" target="_blank" rel="noopener" aria-label="Watch ${esc(a[i].name)} on Instagram"><img src="${esc(a[i].poster)}" alt=""><span class="gl dk">${IC.ig}Watch on Instagram</span></a>` : `<iframe src="https://www.instagram.com/p/${g[1]}/embed/" title="${esc(a[i].name)}, on Instagram" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`; q('.ri h3').textContent = a[i].name; q('.ri p').textContent = a.length > 1 ? `${i+1} of ${a.length}` : ''; q('.ig').hidden = !!g[2]; q('.ig').href = to; q('.ig').lastChild.textContent = 'Open on Instagram'; return; }
+    if (!vid) { vid = true; q('.rs').innerHTML = fr; wire(); } q('.ig').lastChild.textContent = 'Watch with sound'; q('.rs').style.setProperty('--a', a[i].a || .5625); q('.rs').classList.toggle('sw', a[i].a > 1); v.src = a[i].reelp; v.play().catch(() => {}); q('.ri h3').textContent = a[i].name; q('.ri p').textContent = `${a[i].t}, ${i+1} of ${a.length}`; q('.ig').hidden = !a[i].ig; if (a[i].ig) q('.ig').href = a[i].ig; };
   const go = s => { i = (i+s+a.length)%a.length; show(); };
   ov.querySelectorAll('.rn').forEach(b => { b.onclick = () => go(+b.dataset.s); b.style.visibility = a.length > 1 ? '' : 'hidden'; });
-  const pb = q('.rb i'); v.ontimeupdate = () => pb.style.width = v.currentTime/v.duration*100+'%';
-  live = { end: () => {}, toggle: () => v.paused ? v.play() : v.pause(), skip: s => go(Math.sign(s)) };
-  q('.hit').onclick = live.toggle; q('.x').onclick = close; show(); q('.x').focus();
+  live = { end: () => {}, toggle: () => vid && (v.paused ? v.play() : v.pause()), skip: s => go(Math.sign(s)) };
+  const wire = () => { v = q('.rs video'); const pb = q('.rb i'); v.ontimeupdate = () => pb.style.width = v.currentTime/v.duration*100+'%'; q('.hit').onclick = live.toggle; };
+  wire(); q('.x').onclick = close; show(); q('.x').focus();
 };
 
 // graphic design: the picture, large
@@ -150,7 +154,8 @@ document.addEventListener('click', e => {
   document.querySelectorAll('.igm[open]').forEach(d => { if (!d.querySelector('summary').contains(e.target)) d.open = false; });
   if (t = q('a[href^="mailto:"],a[href^="tel:"],a[href*="wa.me/"],a[href*="instagram.com/"],a[href*="tiktok.com/"]')) { const h = t.href; count(/^mailto|^tel|wa\.me/.test(h) ? 'Contact pressed' : 'Social opened', { where: /^mailto/.test(h) ? 'Email' : /^tel/.test(h) ? 'Phone' : /wa\.me/.test(h) ? 'WhatsApp' : /tiktok/.test(h) ? 'TikTok' : 'Instagram' }); }
   if (t = q('[data-play],[data-reelp]')) count(/reel$/i.test(t.dataset.name) ? 'Reel played' : 'Video played', { name: t.dataset.name });
-  if (t = q('[data-play]')) player(t.dataset.play, t.dataset.name, t.dataset.poster);
+  if (t = q('[data-play^="ig:"]')) reelPlayer(t);
+  else if (t = q('[data-play]')) player(t.dataset.play, t.dataset.name, t.dataset.poster);
   else if (t = q('[data-reelp]')) reelPlayer(t);
   else if (t = q('[data-view]')) viewer(t);
   else if (t = q('a.th')) { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) t.querySelector('.m').style.viewTransitionName = 'shot'; }

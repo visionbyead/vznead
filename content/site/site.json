@@ -61,15 +61,15 @@
     "projects/snctfd/thumb.mp4",
     "projects/tedx/thumb.mp4",
     "projects/haze-couture/thumb.mp4",
-    "projects/greatness/thumb.mp4"
+    "projects/godark-ad/thumb.mp4"
   ],
   "agency": [
     {
       "id": "motion",
       "title": "Motion graphics",
       "text": "Titles, kinetic type and logo animation.",
-      "still": "site/agency-motion.webp",
-      "clip": "projects/snctfd/thumb.mp4",
+      "still": "projects/godark-ad/cover.webp",
+      "clip": "projects/godark-ad/thumb.mp4",
       "seoTitle": "Motion graphics in Lagos",
       "seoText": "Motion graphics in Lagos: titles, kinetic type and logo animation for films, brands and social. See real projects and ask for yours."
     },
@@ -103,8 +103,8 @@
       "id": "social",
       "title": "Social reels",
       "text": "Vertical cuts for Instagram, TikTok and Shorts.",
-      "still": "site/agency-social.webp",
-      "clip": "projects/batcave/thumb.mp4",
+      "still": "projects/limit-less-2025-recap/cover.webp",
+      "clip": "projects/limit-less-2025-recap/thumb.mp4",
       "seoTitle": "Reels, TikTok and Shorts editing in Lagos",
       "seoText": "Vertical video editing in Lagos for Instagram Reels, TikTok and YouTube Shorts. See real reels and ask for a weekly or monthly set."
     },
@@ -120,8 +120,8 @@
       "id": "vfx",
       "title": "VFX and CGI",
       "text": "Clean-up, effects and things that were never there.",
-      "still": "site/agency-vfx.webp",
-      "clip": "projects/greatness/thumb.mp4",
+      "still": "site/agency-motion.webp",
+      "clip": "projects/snctfd/thumb.mp4",
       "seoTitle": "VFX and CGI in Lagos",
       "seoText": "VFX and CGI in Lagos for commercials, films and social videos: clean-up, effects and finishing. See real projects and ask for yours."
     }
