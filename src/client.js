@@ -43,10 +43,10 @@ const player = (src, name, poster) => {
   q('.mu').onclick = () => { if (A) q('.mu').innerHTML = A.mute() ? IC.mute : IC.vol; };
   q('.fu').onclick = () => document.fullscreenElement ? document.exitFullscreen() : ov.requestFullscreen && ov.requestFullscreen().catch(() => {});
   q('.x').focus();
-  const bad = () => { if (gone) return; const e = document.createElement('a'); e.className = 'gl dk er'; e.href = 'https://youtu.be/'+src; e.target = '_blank'; e.rel = 'noopener'; e.textContent = 'This film didn’t load. Watch it on YouTube'; ov.append(e); };
+  const bad = () => { if (gone) return; const e = document.createElement('a'); e.className = 'gl dk er'; e.href = tube ? 'https://youtu.be/'+src : src; e.target = '_blank'; e.rel = 'noopener'; e.textContent = tube ? 'This film didn’t load. Watch it on YouTube' : 'This film didn’t load. Open it on its own'; ov.append(e); };
   if (!tube) {
     const v = q('video'); A = { on: () => !v.paused, play: () => v.play(), pause: () => v.pause(), cur: () => v.currentTime, dur: () => v.duration, seek: t => v.currentTime = t, mute: () => v.muted = !v.muted };
-    v.onplay = () => { if (po) po.classList.add('off'); state(true); }; v.onpause = () => state(false); v.play().catch(() => state(false)); return;
+    v.onplay = () => { if (po) po.classList.add('off'); state(true); }; v.onpause = () => state(false); v.onerror = bad; v.play().catch(() => state(false)); return;
   }
   yt().then(Y => {
     if (gone) return;

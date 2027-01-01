@@ -1,0 +1,7 @@
+name = "vznead-films"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+[[r2_buckets]]
+binding = "FILMS"
+bucket_name = "vznead-films"

@@ -29,6 +29,7 @@ export const build = ({ local = false, log = console.log, bases: given, commit =
     const p = { id, ...read(path.join(C, 'projects', id, 'project.json')) };
     for (const k of ['title', 'year', 'type', 'cover']) if (!p[k]) problems.push(`${id}: ${k} is missing`);
     if (!/^[a-z0-9-]+$/.test(id)) problems.push(`${id}: the folder name may only use small letters, numbers and dashes`);
+    for (const f of p.films || []) if (f.video && (!site.filmsAt || !/^[a-z0-9-]+\.mp4$/.test(f.video))) problems.push(`${id}: the film ${f.video} cannot be played${site.filmsAt ? '' : ', because filmsAt is missing in site.json'}`);
     return { roles: [], credits: {}, show: ['about', 'credits', 'selects'], films: [], selects: [], agency: [], focus: '50% 50%', ...p };
   }), projects = every.filter(p => !p.hidden).sort((a, b) => b.order-a.order);
   for (const id of site.home) if (!every.some(p => p.id === id)) problems.push(`Home page: there is no project called ${id}`);
@@ -51,7 +52,7 @@ export const build = ({ local = false, log = console.log, bases: given, commit =
     put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.filter(p => p.index).map(p => `<url><loc>${bases[s]+p.url}</loc></url>`).join('\n')}\n</urlset>\n`);
     // the browser only runs code from this site, YouTube's player and the visitor counter. Small scripts inside a page are allowed by their exact content
     const inline = new Set(list.flatMap(p => [...p.html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`)));
-    const rules = `default-src 'none'; script-src 'self' ${[...inline].join(' ')} https://www.youtube.com https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; media-src 'self'; connect-src 'self' https://formspree.io https://gateway.umami.is; frame-src https://www.youtube-nocookie.com https://www.youtube.com; form-action https://formspree.io; manifest-src 'self'; base-uri 'none'; frame-ancestors 'none'`;
+    const rules = `default-src 'none'; script-src 'self' ${[...inline].join(' ')} https://www.youtube.com https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; media-src 'self'${site.filmsAt ? ' '+new URL(site.filmsAt).origin : ''}; connect-src 'self' https://formspree.io https://gateway.umami.is; frame-src https://www.youtube-nocookie.com https://www.youtube.com; form-action https://formspree.io; manifest-src 'self'; base-uri 'none'; frame-ancestors 'none'`;
     put('_headers', '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/media/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  Content-Security-Policy: '+rules+'\n'+GUARD+'  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/version.json\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-store\n');
     put('version.json', JSON.stringify({ commit, at: Date.now() }));
     if (s === 'main') put('_redirects', redirects);
