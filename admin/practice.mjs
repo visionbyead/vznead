@@ -5,7 +5,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { execFileSync, spawn, spawnSync } from 'node:child_process'; import { randomBytes } from 'node:crypto'; import { fileURLToPath } from 'node:url';
 import { serve } from '../static.mjs'; import { buildAdmin } from '../build.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), P = path.join(root, '.practice'), R = path.join(P, 'repo.git'), SITE = path.join(P, 'site'), GH = 'http://localhost:4191';
-Object.assign(process.env, { GITHUB_CLIENT_ID: 'practice', GITHUB_CLIENT_SECRET: 'practice', GITHUB_WEB: GH, GITHUB_API: GH, SITE_CHECK: 'http://localhost:4192', PUBLISH_BRANCH: 'main' });
+Object.assign(process.env, { GITHUB_CLIENT_ID: 'practice', GITHUB_CLIENT_SECRET: 'practice', GITHUB_WEB: GH, GITHUB_API: GH, SITE_CHECK: 'http://localhost:4192', PUBLISH_BRANCH: 'main', ADMIN_LOGINS: 'practice' });
 const env = { ...process.env, GIT_DIR: R, GIT_AUTHOR_NAME: 'Practice', GIT_AUTHOR_EMAIL: 'practice@example.com', GIT_COMMITTER_NAME: 'Practice', GIT_COMMITTER_EMAIL: 'practice@example.com', GIT_CONFIG_GLOBAL: '/dev/null' };
 const git = (a, o = {}) => execFileSync('git', a, { maxBuffer: 1e9, ...o, env: { ...env, ...o.env } }), txt = (...a) => git(a).toString().trim();
 if (process.argv.includes('--fresh')) fs.rmSync(P, { recursive: true, force: true });
@@ -23,7 +23,7 @@ deploy();
 
 // the practice GitHub: the same addresses and answers as the real one, for the calls the app makes
 const codes = new Set(), keys = new Set(), tokens = new Map(), K = path.join(P, 'keys.json'); try { JSON.parse(fs.readFileSync(K)).forEach(k => keys.add(k)); } catch {}
-const rnd = () => randomBytes(12).toString('hex'); export const sim = { life: 28800, fail: 0, slow: 0 };
+const rnd = () => randomBytes(12).toString('hex'); export const sim = { life: 28800, fail: 0, slow: 0, who: 'practice' };
 http.createServer(async (q, r) => {
   const u = new URL(q.url, GH), parts = []; for await (const c of q) parts.push(c); const raw = Buffer.concat(parts), body = raw.length ? JSON.parse(raw) : {}, H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
   const send = (o, s = 200) => { r.writeHead(s, { ...H, 'content-type': 'application/json' }); r.end(JSON.stringify(o)); };
@@ -32,9 +32,10 @@ http.createServer(async (q, r) => {
     if (u.pathname === '/sim') { Object.assign(sim, body); if (body.expire) tokens.clear(); return send(sim); }
     if (u.pathname === '/login/oauth/authorize') { const c = rnd(); codes.add(c); r.writeHead(302, { location: `${u.searchParams.get('redirect_uri')}?code=${c}&state=${u.searchParams.get('state')}` }); return r.end(); }
     if (u.pathname === '/login/oauth/access_token') { if (!(codes.delete(body.code) || keys.delete(body.refresh_token))) return send({ error: 'bad_refresh_token' }); const t = rnd(), k = rnd(); tokens.set(t, 1); keys.add(k); fs.writeFileSync(K, JSON.stringify([...keys])); return send({ access_token: t, expires_in: sim.life, refresh_token: k, refresh_token_expires_in: 15552000 }); }
+    if (q.method === 'DELETE' && u.pathname === '/applications/practice/token') { if (q.headers.authorization !== 'Basic '+Buffer.from('practice:practice').toString('base64')) return send({}, 401); tokens.delete(body.access_token); r.writeHead(204, H); return r.end(); }
     if (!tokens.has((q.headers.authorization || '').replace('Bearer ', ''))) return send({ message: 'Bad credentials' }, 401);
     if (sim.slow) await new Promise(ok => setTimeout(ok, sim.slow)); if (sim.fail && q.method !== 'GET') { sim.fail--; return send({ message: 'Server Error' }, 502); }
-    if (u.pathname === '/user') return send({ login: 'practice' });
+    if (u.pathname === '/user') return send({ login: sim.who });
     const m = /^\/repos\/[^/]+\/[^/]+(?:\/git\/(ref|refs|commits|trees|blobs)(?:\/(.+))?)?$/.exec(u.pathname); if (!m) return send({ message: 'Not Found' }, 404);
     const [, kind, id] = m, get = q.method === 'GET';
     if (!kind) return send({ permissions: { push: true } });

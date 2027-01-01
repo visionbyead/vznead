@@ -24,6 +24,8 @@ const close = () => {
   if (live) live.end(); live = null; ov.classList.remove('on', 'idle'); ov.innerHTML = ''; ov.onpointermove = null; document.body.style.overflow = ''; clearTimeout(idle);
   if (last && last.isConnected) last.focus({ preventScroll: true });
 };
+// what visitors do, for the numbers in Umami. Never what they type
+const count = (what, data) => { try { if (window.umami) umami.track(what, { site: document.body.classList.contains('ag') ? 'Agency' : 'Main', ...data }); } catch {} };
 const player = (src, name, poster) => {
   close(); last = document.activeElement; const tube = !/\.mp4(\?|$)/.test(src);
   ov.innerHTML = `<div class="st">${tube?'<div id="yp"></div>':`<video class="fx" src="${src}" playsinline></video>`}</div>${poster?`<img class="fx po" src="${poster}" alt="">`:''}<button class="hit" aria-label="Play or pause" tabindex="-1"></button><button class="gl dk x">${IC.back}Close</button><div class="gl dk br"><button class="pp" aria-label="Play">${IC.play}</button><span class="lab">${esc(name)}</span><input type="range" min="0" max="1000" value="0" aria-label="Position"><span class="tm">0:00</span><button class="mu" aria-label="Sound">${IC.vol}</button><button class="fu" aria-label="Full screen">${IC.full}</button></div>`;
@@ -146,6 +148,8 @@ document.addEventListener('click', e => {
   const q = s => e.target.closest(s); let t;
   if (q('[data-menu]')) menu(!nv.classList.contains('open')); else if (nv.classList.contains('open')) menu(false);
   document.querySelectorAll('.igm[open]').forEach(d => { if (!d.querySelector('summary').contains(e.target)) d.open = false; });
+  if (t = q('a[href^="mailto:"],a[href^="tel:"],a[href*="wa.me/"],a[href*="instagram.com/"],a[href*="tiktok.com/"]')) { const h = t.href; count(/^mailto|^tel|wa\.me/.test(h) ? 'Contact pressed' : 'Social opened', { where: /^mailto/.test(h) ? 'Email' : /^tel/.test(h) ? 'Phone' : /wa\.me/.test(h) ? 'WhatsApp' : /tiktok/.test(h) ? 'TikTok' : 'Instagram' }); }
+  if (t = q('[data-play],[data-reelp]')) count(/reel$/i.test(t.dataset.name) ? 'Reel played' : 'Video played', { name: t.dataset.name });
   if (t = q('[data-play]')) player(t.dataset.play, t.dataset.name, t.dataset.poster);
   else if (t = q('[data-reelp]')) reelPlayer(t);
   else if (t = q('[data-view]')) viewer(t);
@@ -167,7 +171,7 @@ document.querySelectorAll('[data-form]').forEach(f => {
   f.addEventListener('submit', async e => {
     e.preventDefault(); const d = new FormData(), was = b.textContent; for (const k of new Set(new FormData(f).keys())) d.set(k, new FormData(f).getAll(k).join(', '));
     b.disabled = true; b.textContent = 'Sending'; st.textContent = ''; st.classList.remove('bad');
-    try { const r = await fetch(f.action, { method: 'POST', body: d, headers: { accept: 'application/json' } }); if (!r.ok) throw 0; f.reset(); if (sum) sum.textContent = ''; st.textContent = 'Sent. We’ll get back to you as soon as possible.'; }
+    try { const r = await fetch(f.action, { method: 'POST', body: d, headers: { accept: 'application/json' } }); if (!r.ok) throw 0; count('Message sent'); f.reset(); if (sum) sum.textContent = ''; st.textContent = 'Sent. We’ll get back to you as soon as possible.'; }
     catch { st.classList.add('bad'); st.textContent = 'That didn’t send. Check your connection and try again. What you typed is still here.'; }
     b.disabled = false; b.textContent = was;
   });

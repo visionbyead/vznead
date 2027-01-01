@@ -31,3 +31,11 @@ Two Netlify sites use this repo. The agency one has the variable `SITE` set to `
 The easy way to do all of this without code. Try it on this computer with `node admin/practice.mjs`, then open http://localhost:4190. The practice copy never touches the real GitHub, Netlify or website. Add `--fresh` to start the practice copy again.
 
 Agency sections live in `content/site/site.json` under `agency`. `"off": true` hides one.
+
+## Visitors and security
+
+Visits are counted by [Umami](https://cloud.umami.is) without cookies, on both sites under one name (the site is shown as Main or Agency on every action). The line that loads it is `COUNT` in `src/pages.mjs`, and what gets counted is `count(...)` in `src/client.js`.
+
+`build.mjs` writes the protections each site sends (`_headers`). The browser only runs code from the site itself, YouTube and Umami. If you ever add another outside service, add its address to `rules` there, or the browser will block it. `node serve.mjs` shows the site with the same protections.
+
+Only the GitHub account that owns the repo can open the admin. To let in someone else, add `ADMIN_LOGINS` to the admin site on Netlify (GitHub names, with commas).

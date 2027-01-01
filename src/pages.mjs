@@ -1,5 +1,7 @@
 // Every page of both sites. Each function returns the HTML of one part, the same parts as the approved design.
 import fs from 'node:fs'; import path from 'node:path'; import './mosaic.js';
+// Umami counts visits without cookies. It only runs on the two real addresses, so previews are not counted
+const COUNT = '<script defer src="https://cloud.umami.is/script.js" data-website-id="e2c25198-afea-480b-8a3c-04692af36d10" data-domains="visionbyead.com,agency.visionbyead.com" data-do-not-track="true"></script>';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const I = (d, f) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ${f ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
 const IC = {
@@ -97,7 +99,7 @@ export const pages = ({ which, site, projects, bases, media, asset, has, local }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="L" viewBox="0 0 1600 360"><path fill-rule="evenodd" d="${LOGO}"/></symbol></svg>
 <div id="load" aria-hidden="true"><div><svg viewBox="0 0 1600 360"><use href="#L"/></svg><i><svg viewBox="0 0 1600 360"><use href="#L"/></svg></i></div></div>
 <div id="app">${body}</div><div id="ov" role="dialog" aria-modal="true" aria-label="Player"></div>
-<script src="${asset('mosaic.js')}" defer></script><script src="${asset('dither.js')}" defer></script><script src="${asset('client.js')}" defer></script>
+<script src="${asset('mosaic.js')}" defer></script><script src="${asset('dither.js')}" defer></script><script src="${asset('client.js')}" defer></script>${local ? '' : COUNT}
 </body></html>
 ` }); };
   const loop = `data-v="${media('site/loop.mp4')}" data-vs="${media('site/loop-s.mp4')}"`;
