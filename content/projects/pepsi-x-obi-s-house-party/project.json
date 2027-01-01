@@ -1,0 +1,37 @@
+{
+  "title": "Pepsi x Obi’s House Party",
+  "order": 23,
+  "year": 2026,
+  "type": "event",
+  "roles": [
+    "Editing",
+    "Sound design"
+  ],
+  "credits": {
+    "Client": "Pepsi",
+    "Production Company": "The Connecting Bridge"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e1d17",
+  "films": [
+    {
+      "youtube": "8KszhFph_QA",
+      "uploaded": ""
+    }
+  ],
+  "selects": [
+    "select-1.mp4",
+    "select-2.mp4",
+    "select-3.mp4",
+    "select-4.webp"
+  ],
+  "made": "mydcfz78btl",
+  "thumb": "thumb.mp4"
+}
