@@ -2,7 +2,7 @@
 window.gh = (() => {
   let auth = null, going = null; const err = (code, m) => Object.assign(Error(m || code), { code });
   const sign = async () => {
-    let r; try { r = await fetch('/api/token', { method: 'POST' }); } catch { throw err('offline', 'No internet'); }
+    let r; try { const ask = () => fetch('/api/token', { method: 'POST' }); /* two open tabs take turns, or one would sign the other out */ r = await (navigator.locks ? navigator.locks.request('vzn-token', ask) : ask()); } catch { throw err('offline', 'No internet'); }
     const j = await r.json().catch(() => ({})); if (r.status === 401) throw err('signin', 'Sign in to publish'); if (r.status === 503 || j.error === 'setup') throw err('setup', 'Sign-in is not set up yet'); if (!r.ok || !j.token) throw err('server', 'GitHub did not answer. Try again in a minute');
     return auth = { ...j, until: Date.now()+j.seconds*1000 };
   };
