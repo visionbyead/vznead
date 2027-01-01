@@ -1,0 +1,27 @@
+{
+  "title": "Eniola Badmus x Andrey Finance",
+  "order": 16,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Online edit"
+  ],
+  "credits": {
+    "Client": "Andrey Finance"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "thumb": "thumb.mp4",
+  "films": [
+    {
+      "youtube": "oulUMtpMdik",
+      "uploaded": ""
+    }
+  ],
+  "selects": []
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Haneefah",
+  "order": 13,
+  "year": 2026,
+  "type": "personal",
+  "roles": [
+    "Directing",
+    "Shooting",
+    "Colour grading",
+    "Editing"
+  ],
+  "credits": {},
+  "about": "",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "60% 20%",
+  "thumb": "thumb.mp4",
+  "tint": "#0c1813",
+  "films": [
+    {
+      "youtube": "tntakE208-E",
+      "uploaded": ""
+    }
+  ],
+  "selects": []
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Choplife Canada",
+  "order": 14,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Online edit"
+  ],
+  "credits": {
+    "Client": "Choplife Canada, World Cup"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "30% 50%",
+  "thumb": "thumb.mp4",
+  "films": [
+    {
+      "youtube": "1WxLz56SQgo",
+      "uploaded": ""
+    }
+  ],
+  "selects": []
+}

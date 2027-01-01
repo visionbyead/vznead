@@ -1,0 +1,64 @@
+{
+  "title": "TEDx Covenant University",
+  "order": 1,
+  "year": 2025,
+  "type": "event",
+  "roles": [
+    "Direction",
+    "Shooting",
+    "Editing"
+  ],
+  "credits": {
+    "Client": "TEDx Covenant University"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "52% 50%",
+  "thumb": "thumb.mp4",
+  "films": [
+    {
+      "youtube": "NcstsYIBKpI",
+      "uploaded": ""
+    }
+  ],
+  "selects": [
+    "select-1.webp",
+    "select-2.mp4",
+    "select-3.webp",
+    "select-4.mp4",
+    "select-5.mp4",
+    "select-6.mp4"
+  ],
+  "agency": [
+    {
+      "kind": "events",
+      "film": 0
+    },
+    {
+      "kind": "social",
+      "clip": "select-2.mp4",
+      "instagram": ""
+    },
+    {
+      "kind": "social",
+      "clip": "select-4.mp4",
+      "instagram": ""
+    },
+    {
+      "kind": "social",
+      "clip": "select-5.mp4",
+      "instagram": ""
+    },
+    {
+      "kind": "social",
+      "clip": "select-6.mp4",
+      "instagram": ""
+    }
+  ],
+  "home": "agency"
+}

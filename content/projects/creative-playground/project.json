@@ -1,0 +1,59 @@
+{
+  "title": "Creative Playground 2025",
+  "order": 2,
+  "year": 2025,
+  "type": "event",
+  "roles": [
+    "Editing",
+    "Sound design",
+    "Colour grading"
+  ],
+  "credits": {
+    "Client": "Creative Playground"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 60%",
+  "thumb": "thumb.mp4",
+  "films": [
+    {
+      "youtube": "CpUfNrcd9qk",
+      "uploaded": ""
+    }
+  ],
+  "selects": [
+    "select-1.webp",
+    "select-2.mp4",
+    "select-3.webp",
+    "select-4.mp4",
+    "select-5.webp",
+    "select-6.mp4"
+  ],
+  "agency": [
+    {
+      "kind": "events",
+      "film": 0
+    },
+    {
+      "kind": "social",
+      "clip": "select-2.mp4",
+      "instagram": ""
+    },
+    {
+      "kind": "social",
+      "clip": "select-4.mp4",
+      "instagram": ""
+    },
+    {
+      "kind": "social",
+      "clip": "select-6.mp4",
+      "instagram": ""
+    }
+  ],
+  "home": "agency"
+}

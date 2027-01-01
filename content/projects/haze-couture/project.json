@@ -1,0 +1,61 @@
+{
+  "title": "Haze Couture",
+  "order": 8,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "AI shot generation",
+    "Direction",
+    "Editing",
+    "Sound design"
+  ],
+  "credits": {
+    "Client": "Haze Couture",
+    "Made with": "Higgsfield, Soundly, Premiere Pro, After Effects"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "thumb": "thumb.mp4",
+  "tint": "#1a1512",
+  "films": [
+    {
+      "youtube": "wPFumZfuv6w",
+      "uploaded": ""
+    }
+  ],
+  "selects": [
+    "select-1.webp",
+    "select-2.mp4",
+    "select-3.webp",
+    "select-4.mp4",
+    "select-5.webp",
+    "select-6.mp4"
+  ],
+  "agency": [
+    {
+      "kind": "ai",
+      "film": 0
+    },
+    {
+      "kind": "ai",
+      "clip": "select-2.mp4",
+      "instagram": ""
+    },
+    {
+      "kind": "ai",
+      "clip": "select-4.mp4",
+      "instagram": ""
+    },
+    {
+      "kind": "ai",
+      "clip": "select-6.mp4",
+      "instagram": ""
+    }
+  ]
+}

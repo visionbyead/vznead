@@ -1,0 +1,29 @@
+{
+  "title": "Spiro",
+  "order": 6,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "Sound design"
+  ],
+  "credits": {
+    "Client": "Spiro Nigeria",
+    "Director": "Director Izzy"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "thumb": "thumb.mp4",
+  "tint": "#04202a",
+  "films": [
+    {
+      "youtube": "oF9eLU_thd8",
+      "uploaded": ""
+    }
+  ],
+  "selects": []
+}

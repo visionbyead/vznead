@@ -1,0 +1,29 @@
+{
+  "title": "Morning Fresh",
+  "order": 22,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Sound design"
+  ],
+  "credits": {
+    "Client": "Studio3, Halloween spec ad",
+    "Director": "@fredthe03"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "thumb": "thumb.mp4",
+  "tint": "#1f0a08",
+  "films": [
+    {
+      "youtube": "F1ZNeU4Op-0",
+      "uploaded": ""
+    }
+  ],
+  "selects": []
+}

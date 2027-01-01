@@ -1,0 +1,39 @@
+{
+  "title": "Chop & Chill",
+  "order": 7,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "Editing",
+    "Sound design",
+    "Colour grading"
+  ],
+  "credits": {
+    "Client": "Chop & Chill",
+    "Director": "Naked Director"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "46% 50%",
+  "thumb": "thumb.mp4",
+  "tint": "#0c1b1d",
+  "films": [
+    {
+      "youtube": "S8giZXrBmv4",
+      "uploaded": ""
+    }
+  ],
+  "selects": [
+    "select-1.webp",
+    "select-2.mp4",
+    "select-3.webp",
+    "select-4.mp4",
+    "select-5.webp",
+    "select-6.mp4"
+  ]
+}
