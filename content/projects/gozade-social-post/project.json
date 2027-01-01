@@ -1,0 +1,33 @@
+{
+  "title": "Gozade Social Post",
+  "order": 28,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "Graphic design"
+  ],
+  "credits": {
+    "Client": "Gozade"
+  },
+  "about": "A social post with 3D shapes for Gozade.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e030e",
+  "films": [],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "myddpwrbunf",
+  "agency": [
+    {
+      "kind": "design",
+      "image": "select-1.webp"
+    }
+  ],
+  "home": "agency-only"
+}

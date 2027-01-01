@@ -1,0 +1,38 @@
+{
+  "title": "Link Up Title Animation",
+  "order": 42,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Motion graphics"
+  ],
+  "credits": {
+    "Client": "yourpadi"
+  },
+  "about": "An 11-second title animation for Link Up by yourpadi. Scenes float past as cards, then land inside the letters of the name.",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e1907",
+  "films": [
+    {
+      "video": "link-up.mp4",
+      "uploaded": "2027-01-01"
+    }
+  ],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "mydgkphkcuf",
+  "thumb": "thumb.mp4",
+  "agency": [
+    {
+      "kind": "motion",
+      "film": 0
+    }
+  ],
+  "home": "agency-only"
+}

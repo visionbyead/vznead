@@ -38,21 +38,6 @@
     {
       "kind": "events",
       "film": 0
-    },
-    {
-      "kind": "social",
-      "clip": "select-2.mp4",
-      "instagram": ""
-    },
-    {
-      "kind": "social",
-      "clip": "select-4.mp4",
-      "instagram": ""
-    },
-    {
-      "kind": "social",
-      "clip": "select-6.mp4",
-      "instagram": ""
     }
   ],
   "home": "agency"

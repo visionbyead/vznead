@@ -1,0 +1,38 @@
+{
+  "title": "Satira Media and PR Ad",
+  "order": 37,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Motion graphics"
+  ],
+  "credits": {
+    "Client": "Satira Media and Public Relations"
+  },
+  "about": "A 73-second ad for a public relations company, with moving type, photos and 3D balloon letters.",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e1e1e",
+  "films": [
+    {
+      "video": "satira.mp4",
+      "uploaded": "2027-01-01"
+    }
+  ],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "myddpwuyp0x",
+  "thumb": "thumb.mp4",
+  "agency": [
+    {
+      "kind": "motion",
+      "film": 0
+    }
+  ],
+  "home": "agency-only"
+}

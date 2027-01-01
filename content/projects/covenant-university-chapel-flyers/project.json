@@ -1,0 +1,43 @@
+{
+  "title": "Covenant University Chapel Flyers",
+  "order": 33,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "Graphic design"
+  ],
+  "credits": {
+    "Client": "Covenant University Chapel"
+  },
+  "about": "Flyers for the chapel: a welcome back to school, a birthday design for Bishop David Oyedepo and a weekly meeting.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#091b1e",
+  "films": [],
+  "selects": [
+    "select-1.webp",
+    "select-2.webp",
+    "select-3.webp"
+  ],
+  "made": "myddpwsk8rq",
+  "agency": [
+    {
+      "kind": "design",
+      "image": "select-1.webp"
+    },
+    {
+      "kind": "design",
+      "image": "select-2.webp"
+    },
+    {
+      "kind": "design",
+      "image": "select-3.webp"
+    }
+  ],
+  "home": "agency-only"
+}

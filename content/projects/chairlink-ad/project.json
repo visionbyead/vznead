@@ -1,0 +1,38 @@
+{
+  "title": "ChairLink Ad",
+  "order": 39,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Motion graphics"
+  ],
+  "credits": {
+    "Client": "ChairLink"
+  },
+  "about": "A 77-second motion graphics ad for ChairLink, a mentoring and networking platform for dentists. It opens on the questions dentists ask themselves, then shows how the platform works.",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#0f001e",
+  "films": [
+    {
+      "video": "chairlink.mp4",
+      "uploaded": "2027-01-01"
+    }
+  ],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "myddpww8h23",
+  "thumb": "thumb.mp4",
+  "agency": [
+    {
+      "kind": "motion",
+      "film": 0
+    }
+  ],
+  "home": "agency-only"
+}

@@ -1,0 +1,154 @@
+{
+  "title": "As A Guy Podcast, Season 1",
+  "order": 25,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "Editing"
+  ],
+  "credits": {
+    "Client": "As A Guy Podcast"
+  },
+  "about": "The whole first season of a podcast about what it means to be a man: eight full episodes and the reels cut for them.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e1410",
+  "films": [
+    {
+      "youtube": "YSTDhd-ImJY",
+      "uploaded": "2025-06-05",
+      "still": "film-1.webp"
+    },
+    {
+      "youtube": "cExmqCypA9w",
+      "uploaded": "2025-06-12",
+      "still": "film-2.webp"
+    },
+    {
+      "youtube": "Jel1VQFvmAc",
+      "uploaded": "2025-06-19",
+      "still": "film-3.webp"
+    },
+    {
+      "youtube": "AtJjwRZQPf0",
+      "uploaded": "2025-06-26",
+      "still": "film-4.webp"
+    },
+    {
+      "youtube": "tU3i1Y_d0r4",
+      "uploaded": "2025-07-03",
+      "still": "film-5.webp"
+    },
+    {
+      "youtube": "6Kml6oqKWHM",
+      "uploaded": "2025-07-10",
+      "still": "film-6.webp"
+    },
+    {
+      "youtube": "nHTK6LzrlIM",
+      "uploaded": "2025-07-17",
+      "still": "film-7.webp"
+    },
+    {
+      "youtube": "C8cnt3axiEA",
+      "uploaded": "2025-07-24",
+      "still": "film-8.webp"
+    },
+    {
+      "youtube": "5zfLMtJeSzk",
+      "uploaded": "2025-07-02",
+      "still": "film-9.webp"
+    },
+    {
+      "youtube": "lFYd-ipz-h8",
+      "uploaded": "2025-07-14",
+      "still": "film-10.webp"
+    },
+    {
+      "youtube": "2wc4ZC0fS7E",
+      "uploaded": "2025-07-16",
+      "still": "film-11.webp"
+    },
+    {
+      "youtube": "9fqbAESH0K0",
+      "uploaded": "2025-07-17",
+      "still": "film-12.webp"
+    },
+    {
+      "youtube": "qwOXNBJ-LsQ",
+      "uploaded": "2025-07-28",
+      "still": "film-13.webp"
+    },
+    {
+      "youtube": "4w60brwvx3I",
+      "uploaded": "2025-07-30",
+      "still": "film-14.webp"
+    }
+  ],
+  "selects": [],
+  "made": "myddpwqv0rf",
+  "agency": [
+    {
+      "kind": "youtube",
+      "film": 0
+    },
+    {
+      "kind": "youtube",
+      "film": 1
+    },
+    {
+      "kind": "youtube",
+      "film": 2
+    },
+    {
+      "kind": "youtube",
+      "film": 3
+    },
+    {
+      "kind": "youtube",
+      "film": 4
+    },
+    {
+      "kind": "youtube",
+      "film": 5
+    },
+    {
+      "kind": "youtube",
+      "film": 6
+    },
+    {
+      "kind": "youtube",
+      "film": 7
+    },
+    {
+      "kind": "social",
+      "film": 8
+    },
+    {
+      "kind": "social",
+      "film": 9
+    },
+    {
+      "kind": "social",
+      "film": 10
+    },
+    {
+      "kind": "social",
+      "film": 11
+    },
+    {
+      "kind": "social",
+      "film": 12
+    },
+    {
+      "kind": "social",
+      "film": 13
+    }
+  ],
+  "home": "agency-only"
+}

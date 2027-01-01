@@ -1,0 +1,33 @@
+{
+  "title": "The Box Flyer",
+  "order": 30,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "Graphic design"
+  ],
+  "credits": {
+    "Client": "The Box, Trade Fair 2025"
+  },
+  "about": "A flyer for a gaming stand at Trade Fair 2025.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#0c171e",
+  "films": [],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "myddpwrofqj",
+  "agency": [
+    {
+      "kind": "design",
+      "image": "select-1.webp"
+    }
+  ],
+  "home": "agency-only"
+}

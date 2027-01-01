@@ -1,0 +1,38 @@
+{
+  "title": "GoDark Ad",
+  "order": 35,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Motion graphics"
+  ],
+  "credits": {
+    "Client": "GoDark"
+  },
+  "about": "A 45-second launch ad for GoDark, a private crypto trading platform. Dark screens, glowing type and the logo in motion.",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#0f031e",
+  "films": [
+    {
+      "video": "godark.mp4",
+      "uploaded": "2027-01-01"
+    }
+  ],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "myddpwtssz1",
+  "thumb": "thumb.mp4",
+  "agency": [
+    {
+      "kind": "motion",
+      "film": 0
+    }
+  ],
+  "home": "agency-only"
+}

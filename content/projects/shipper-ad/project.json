@@ -1,0 +1,38 @@
+{
+  "title": "Shipper Ad",
+  "order": 34,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Motion graphics"
+  ],
+  "credits": {
+    "Client": "Shipper"
+  },
+  "about": "A 42-second ad for Shipper, a tool that builds apps by chatting to AI.",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#041e1a",
+  "films": [
+    {
+      "video": "shipper.mp4",
+      "uploaded": "2027-01-01"
+    }
+  ],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "myddpwt7vsj",
+  "thumb": "thumb.mp4",
+  "agency": [
+    {
+      "kind": "motion",
+      "film": 0
+    }
+  ],
+  "home": "agency-only"
+}

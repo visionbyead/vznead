@@ -1,0 +1,38 @@
+{
+  "title": "Hebron Startup Lab Flyers",
+  "order": 32,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "Graphic design"
+  ],
+  "credits": {
+    "Client": "Hebron Startup Lab"
+  },
+  "about": "Two flyers calling for new members and startup ideas.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e080d",
+  "films": [],
+  "selects": [
+    "select-1.webp",
+    "select-2.webp"
+  ],
+  "made": "myddpws3ubu",
+  "agency": [
+    {
+      "kind": "design",
+      "image": "select-1.webp"
+    },
+    {
+      "kind": "design",
+      "image": "select-2.webp"
+    }
+  ],
+  "home": "agency-only"
+}

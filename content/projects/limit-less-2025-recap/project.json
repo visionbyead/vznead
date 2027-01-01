@@ -1,0 +1,38 @@
+{
+  "title": "Limit-Less 2025 Recap",
+  "order": 44,
+  "year": 2025,
+  "type": "event",
+  "roles": [
+    "Editing"
+  ],
+  "credits": {
+    "Client": "Vessels of Light Global"
+  },
+  "about": "An 80-second upright recap of Limit-Less 2025, an event for secondary school students, teenagers and young people.",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1a191e",
+  "films": [
+    {
+      "video": "limit-less-2025.mp4",
+      "uploaded": "2027-01-01"
+    }
+  ],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "mydgkpi0l74",
+  "thumb": "thumb.mp4",
+  "agency": [
+    {
+      "kind": "events",
+      "film": 0
+    }
+  ],
+  "home": "agency-only"
+}

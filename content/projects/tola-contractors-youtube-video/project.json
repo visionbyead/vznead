@@ -1,0 +1,35 @@
+{
+  "title": "Tola Contractors Youtube Video",
+  "order": 40,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Editing"
+  ],
+  "credits": {
+    "Client": "Tola Contractors Nigeria Limited"
+  },
+  "about": "An 11-minute YouTube video with Engr. Dele Akinseye, founder of Tola Contractors, on the projects that shaped the company.",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e1509",
+  "films": [
+    {
+      "youtube": "4Jw5PYY0h_4",
+      "uploaded": "2026-03-13"
+    }
+  ],
+  "selects": [],
+  "made": "mydgkpgyuix",
+  "agency": [
+    {
+      "kind": "youtube",
+      "film": 0
+    }
+  ],
+  "home": "agency-only"
+}

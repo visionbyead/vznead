@@ -7,18 +7,18 @@
   "home": [
     "the-four",
     "martell",
-    "native-tea",
-    "synthesis"
+    "synthesis",
+    "pepsi-x-obi-s-house-party"
   ],
   "links": {
     "instagram": "https://instagram.com/vzn.ead",
     "instagramName": "@vzn.ead",
-    "instagram2": "",
-    "instagram2Name": "",
-    "whatsapp": "",
-    "tiktok": "",
-    "phone": "",
-    "email": ""
+    "instagram2": "https://instagram.com/iam_ead1",
+    "instagram2Name": "@iam_ead1",
+    "whatsapp": "+2349132133682",
+    "tiktok": "https://www.tiktok.com/@vzn.ead",
+    "phone": "+2349132133682",
+    "email": "visionbyead@gmail.com"
   },
   "form": "https://formspree.io/f/xzdakawj",
   "logos": [
@@ -50,6 +50,10 @@
     {
       "file": "logos/haze.png",
       "name": "Haze Couture"
+    },
+    {
+      "file": "logos/pepsi-mydcn6xm.png",
+      "name": "Pepsi"
     }
   ],
   "agencyHero": [
@@ -70,14 +74,6 @@
       "seoText": "Motion graphics in Lagos: titles, kinetic type and logo animation for films, brands and social. See real projects and ask for yours."
     },
     {
-      "id": "design",
-      "title": "Graphic design",
-      "text": "Flyers, covers, posters and social kits.",
-      "still": "site/agency-design.webp",
-      "seoTitle": "Graphic design in Lagos: flyers, covers, posters",
-      "seoText": "Graphic design in Lagos: flyers, covers, posters and social kits, made by the same team that makes your video."
-    },
-    {
       "id": "events",
       "title": "Events",
       "text": "Highlights from conferences, parties and community days.",
@@ -85,15 +81,6 @@
       "clip": "projects/tedx/thumb.mp4",
       "seoTitle": "Event highlight videos in Lagos",
       "seoText": "Event highlight videos in Lagos for weddings, conferences and parties, with reels cut from the same footage. See TEDx and Creative Playground."
-    },
-    {
-      "id": "social",
-      "title": "Social reels",
-      "text": "Vertical cuts for Instagram, TikTok and Shorts.",
-      "still": "site/agency-social.webp",
-      "clip": "projects/batcave/thumb.mp4",
-      "seoTitle": "Reels, TikTok and Shorts editing in Lagos",
-      "seoText": "Vertical video editing in Lagos for Instagram Reels, TikTok and YouTube Shorts. See real reels and ask for a weekly or monthly set."
     },
     {
       "id": "youtube",
@@ -111,6 +98,23 @@
       "clip": "projects/haze-couture/thumb.mp4",
       "seoTitle": "AI video production in Lagos",
       "seoText": "AI videos, shots and short films from Lagos, directed, edited and sound designed by people. See the Haze Couture film."
+    },
+    {
+      "id": "social",
+      "title": "Social reels",
+      "text": "Vertical cuts for Instagram, TikTok and Shorts.",
+      "still": "site/agency-social.webp",
+      "clip": "projects/batcave/thumb.mp4",
+      "seoTitle": "Reels, TikTok and Shorts editing in Lagos",
+      "seoText": "Vertical video editing in Lagos for Instagram Reels, TikTok and YouTube Shorts. See real reels and ask for a weekly or monthly set."
+    },
+    {
+      "id": "design",
+      "title": "Graphic design",
+      "text": "Flyers, covers, posters and social kits.",
+      "still": "site/agency-design.webp",
+      "seoTitle": "Graphic design in Lagos: flyers, covers, posters",
+      "seoText": "Graphic design in Lagos: flyers, covers, posters and social kits, made by the same team that makes your video."
     },
     {
       "id": "vfx",

@@ -25,11 +25,5 @@
       "file": "film.mp4"
     }
   ],
-  "selects": [],
-  "agency": [
-    {
-      "kind": "social",
-      "film": 0
-    }
-  ]
+  "selects": []
 }

@@ -1,0 +1,66 @@
+{
+  "title": "Forex Millionaire Expo 26",
+  "order": 41,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Motion graphics"
+  ],
+  "credits": {
+    "Client": "Forex Millionaire Expo"
+  },
+  "about": "Screen graphics for the 2026 expo: an opener with a bull and a bear, and a speaker intro for Jeffrey Benson.",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#03031e",
+  "films": [
+    {
+      "video": "forex-expo-opener.mp4",
+      "uploaded": "2027-01-01",
+      "still": "film-1.webp"
+    },
+    {
+      "video": "forex-expo-speaker.mp4",
+      "uploaded": "2027-01-01",
+      "still": "film-2.webp"
+    },
+    {
+      "video": "forex-millionaire-expo-26-mydil6sc.mp4",
+      "uploaded": "2027-01-01",
+      "still": "film-3.webp"
+    },
+    {
+      "video": "forex-millionaire-expo-26-mydilf8e.mp4",
+      "uploaded": "2027-01-01",
+      "still": "film-4.webp"
+    }
+  ],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "mydgkphbkqr",
+  "thumb": "thumb.mp4",
+  "agency": [
+    {
+      "kind": "motion",
+      "film": 0
+    },
+    {
+      "kind": "motion",
+      "film": 1
+    },
+    {
+      "kind": "motion",
+      "film": 2
+    },
+    {
+      "kind": "motion",
+      "film": 3
+    }
+  ],
+  "home": "agency-only"
+}

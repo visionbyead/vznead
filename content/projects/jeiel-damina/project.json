@@ -23,51 +23,29 @@
   "films": [
     {
       "youtube": "cIT5CtBCFAs",
-      "still": "film-1.webp",
-      "uploaded": ""
+      "uploaded": "",
+      "still": "film-1.webp"
     },
     {
       "youtube": "hk4dZYkr6Ck",
-      "still": "film-2.webp",
-      "uploaded": ""
+      "uploaded": "",
+      "still": "film-2.webp"
     },
     {
       "youtube": "L1PN_asZ5r0",
-      "still": "film-3.webp",
-      "uploaded": ""
+      "uploaded": "",
+      "still": "film-3.webp"
     },
     {
       "youtube": "rAqEmRWyfeE",
-      "still": "film-4.webp",
-      "uploaded": ""
+      "uploaded": "",
+      "still": "film-4.webp"
     },
     {
       "youtube": "3c9h8gVR0DA",
-      "still": "film-5.webp",
-      "uploaded": ""
+      "uploaded": "",
+      "still": "film-5.webp"
     }
   ],
-  "selects": [],
-  "agency": [
-    {
-      "kind": "social",
-      "film": 0
-    },
-    {
-      "kind": "social",
-      "film": 1
-    },
-    {
-      "kind": "social",
-      "film": 2
-    },
-    {
-      "kind": "social",
-      "film": 3
-    },
-    {
-      "kind": "social",
-      "film": 4
-    }
-  ]
+  "selects": []
 }

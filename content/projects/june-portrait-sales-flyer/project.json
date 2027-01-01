@@ -1,0 +1,33 @@
+{
+  "title": "June Portrait Sales Flyer",
+  "order": 29,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "Graphic design"
+  ],
+  "credits": {
+    "Client": "chcmedia"
+  },
+  "about": "A flyer for a photo studio’s June portrait offer.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#0e1d1e",
+  "films": [],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "myddpwrg9x0",
+  "agency": [
+    {
+      "kind": "design",
+      "image": "select-1.webp"
+    }
+  ],
+  "home": "agency-only"
+}

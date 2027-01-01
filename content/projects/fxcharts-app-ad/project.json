@@ -1,0 +1,38 @@
+{
+  "title": "FXCharts App Ad",
+  "order": 38,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Motion graphics"
+  ],
+  "credits": {
+    "Client": "FXCharts"
+  },
+  "about": "A 30-second vertical ad for FXCharts, an app that reads trading charts with AI. It follows one chart from the camera to the result.",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#0d0e1e",
+  "films": [
+    {
+      "video": "fxcharts.mp4",
+      "uploaded": "2027-01-01"
+    }
+  ],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "myddpwvnh9p",
+  "thumb": "thumb.mp4",
+  "agency": [
+    {
+      "kind": "motion",
+      "film": 0
+    }
+  ],
+  "home": "agency-only"
+}

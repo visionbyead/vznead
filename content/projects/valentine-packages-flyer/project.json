@@ -1,0 +1,33 @@
+{
+  "title": "Valentine Packages Flyer",
+  "order": 27,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "Graphic design"
+  ],
+  "credits": {
+    "Client": "Asher Nero"
+  },
+  "about": "A price flyer for Valentine gift packages.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e0c0b",
+  "films": [],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "myddpwr5u86",
+  "agency": [
+    {
+      "kind": "design",
+      "image": "select-1.webp"
+    }
+  ],
+  "home": "agency-only"
+}

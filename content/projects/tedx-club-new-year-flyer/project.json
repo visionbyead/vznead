@@ -1,0 +1,33 @@
+{
+  "title": "TEDx Club New Year Flyer",
+  "order": 26,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Graphic design"
+  ],
+  "credits": {
+    "Client": "TEDx Covenant University Club"
+  },
+  "about": "A New Year flyer for 2026, drawn as a calendar.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e0a0b",
+  "films": [],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "myddpwqzri2",
+  "agency": [
+    {
+      "kind": "design",
+      "image": "select-1.webp"
+    }
+  ],
+  "home": "agency-only"
+}

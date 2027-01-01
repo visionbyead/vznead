@@ -1,5 +1,5 @@
 {
-  "title": "The Four",
+  "title": "The Four Movie Teaser",
   "order": 19,
   "year": 2026,
   "type": "commercial",
@@ -27,11 +27,5 @@
       "uploaded": ""
     }
   ],
-  "selects": [],
-  "agency": [
-    {
-      "kind": "motion",
-      "film": 0
-    }
-  ]
+  "selects": []
 }

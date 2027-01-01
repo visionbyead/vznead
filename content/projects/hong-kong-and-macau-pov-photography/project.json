@@ -1,0 +1,36 @@
+{
+  "title": "Hong Kong and Macau POV Photography",
+  "order": 24,
+  "year": 2024,
+  "type": "commercial",
+  "roles": [
+    "Editing"
+  ],
+  "credits": {
+    "Client": "Jimmy Shixin"
+  },
+  "about": "A 15-minute travel photography video for Jimmy Shixin’s YouTube channel, shot from the photographer’s point of view in Hong Kong and Macau.",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#1e0f0e",
+  "films": [
+    {
+      "youtube": "rHOVJsLEft8",
+      "uploaded": "2024-12-15"
+    }
+  ],
+  "selects": [],
+  "made": "myddpwqu2rr",
+  "agency": [
+    {
+      "kind": "youtube",
+      "film": 0
+    }
+  ],
+  "home": "agency-only"
+}

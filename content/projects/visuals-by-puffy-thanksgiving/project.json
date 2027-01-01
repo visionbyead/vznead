@@ -1,0 +1,47 @@
+{
+  "title": "Visuals by Puffy Thanksgiving",
+  "order": 43,
+  "year": 2026,
+  "type": "event",
+  "roles": [
+    "Editing"
+  ],
+  "credits": {
+    "Client": "Visuals by Puffy"
+  },
+  "about": "A 50-second film of a church Thanksgiving service, moving from black and white into full colour.",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "tint": "#11181e",
+  "films": [
+    {
+      "video": "visuals-by-puffy-thanksgiving.mp4",
+      "uploaded": "2027-01-01"
+    },
+    {
+      "video": "visuals-by-puffy-thanksgiving-mydillvr.mp4",
+      "uploaded": "2027-01-01",
+      "still": "film-2.webp"
+    }
+  ],
+  "selects": [
+    "select-1.webp"
+  ],
+  "made": "mydgkphslqq",
+  "thumb": "thumb.mp4",
+  "agency": [
+    {
+      "kind": "events",
+      "film": 0
+    },
+    {
+      "kind": "events",
+      "film": 1
+    }
+  ],
+  "home": "agency-only"
+}
