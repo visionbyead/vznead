@@ -1,0 +1,63 @@
+{
+  "title": "Softjo",
+  "order": 3,
+  "year": 2025,
+  "type": "fashion",
+  "roles": [
+    "Offline editing",
+    "Sound design",
+    "VFX"
+  ],
+  "credits": {
+    "Client": "Soft Jo",
+    "Director": "Director Fred",
+    "Production": "Studio 03"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 45%",
+  "thumb": "thumb.mp4",
+  "films": [
+    {
+      "youtube": "OqfvngB3NB0",
+      "uploaded": ""
+    }
+  ],
+  "selects": [
+    "select-1.webp",
+    "select-2.mp4",
+    "select-3.webp",
+    "select-4.mp4",
+    "select-5.webp",
+    "select-6.mp4"
+  ],
+  "agency": [
+    {
+      "kind": "events",
+      "film": 0
+    },
+    {
+      "kind": "social",
+      "clip": "select-2.mp4",
+      "instagram": ""
+    },
+    {
+      "kind": "social",
+      "clip": "select-4.mp4",
+      "instagram": ""
+    },
+    {
+      "kind": "social",
+      "clip": "select-6.mp4",
+      "instagram": ""
+    }
+  ],
+  "home": "agency",
+  "called": "wedding party film",
+  "tall": true
+}

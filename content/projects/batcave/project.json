@@ -1,0 +1,35 @@
+{
+  "title": "Batcave, January",
+  "order": 9,
+  "year": 2026,
+  "type": "personal",
+  "roles": [
+    "Editing",
+    "Sound design",
+    "Colour grading",
+    "VFX"
+  ],
+  "credits": {
+    "Client": "Computer Peter’s Batcave"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "thumb": "thumb.mp4",
+  "films": [
+    {
+      "file": "film.mp4"
+    }
+  ],
+  "selects": [],
+  "agency": [
+    {
+      "kind": "social",
+      "film": 0
+    }
+  ]
+}

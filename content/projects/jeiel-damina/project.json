@@ -1,0 +1,73 @@
+{
+  "title": "Jeiel Damina",
+  "order": 17,
+  "year": 2026,
+  "type": "fashion",
+  "roles": [
+    "Online edit"
+  ],
+  "credits": {
+    "Client": "Jeiel Damina",
+    "Director": "Fredthe03",
+    "Production": "Studio 3"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 30%",
+  "thumb": "thumb.mp4",
+  "tint": "#1d1608",
+  "films": [
+    {
+      "youtube": "cIT5CtBCFAs",
+      "still": "film-1.webp",
+      "uploaded": ""
+    },
+    {
+      "youtube": "hk4dZYkr6Ck",
+      "still": "film-2.webp",
+      "uploaded": ""
+    },
+    {
+      "youtube": "L1PN_asZ5r0",
+      "still": "film-3.webp",
+      "uploaded": ""
+    },
+    {
+      "youtube": "rAqEmRWyfeE",
+      "still": "film-4.webp",
+      "uploaded": ""
+    },
+    {
+      "youtube": "3c9h8gVR0DA",
+      "still": "film-5.webp",
+      "uploaded": ""
+    }
+  ],
+  "selects": [],
+  "agency": [
+    {
+      "kind": "social",
+      "film": 0
+    },
+    {
+      "kind": "social",
+      "film": 1
+    },
+    {
+      "kind": "social",
+      "film": 2
+    },
+    {
+      "kind": "social",
+      "film": 3
+    },
+    {
+      "kind": "social",
+      "film": 4
+    }
+  ]
+}

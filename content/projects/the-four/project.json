@@ -1,0 +1,37 @@
+{
+  "title": "The Four",
+  "order": 19,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Motion graphics"
+  ],
+  "credits": {
+    "Client": "Funke Akindele",
+    "Director": "Seyifunmi Makinde",
+    "Production": "VeryMAD Films",
+    "Post-production": "ComputerPeter Studio"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 25%",
+  "thumb": "thumb.mp4",
+  "tint": "#200e0c",
+  "films": [
+    {
+      "youtube": "K1EeWz3xjZw",
+      "uploaded": ""
+    }
+  ],
+  "selects": [],
+  "agency": [
+    {
+      "kind": "motion",
+      "film": 0
+    }
+  ]
+}

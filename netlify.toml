@@ -1,0 +1,8 @@
+# Three Netlify sites use this repo. Each has a variable SITE: main, agency or admin.
+[build]
+  command = "node build.mjs"
+  publish = "dist/live"
+  # going live costs credits, so a site that did not change is not built again
+  ignore = "node skip.mjs"
+[functions]
+  directory = "admin/functions"

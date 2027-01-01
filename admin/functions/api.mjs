@@ -1,0 +1,43 @@
+// The only part of VZN.EAD Admin that runs on a server. It does two things:
+// 1. Sign in with GitHub. The long-lived key stays in a cookie that page code cannot read; the app only gets a short-lived one, in memory.
+// 2. Fetches the cover picture of a YouTube video, because browsers may not copy it directly.
+import { randomBytes, createHash } from 'node:crypto';
+export const config = { path: '/api/*' };
+const E = k => process.env[k] || '', WEB = () => E('GITHUB_WEB') || 'https://github.com';
+const b64 = b => Buffer.from(b).toString('base64url');
+const cookie = (k, v, age, site) => `${k}=${v}; Path=/api; HttpOnly; Secure; SameSite=${site}; Max-Age=${age}`;
+const read = (q, k) => (q.headers.get('cookie') || '').split(/; */).map(x => x.split('=')).find(x => x[0] === k)?.[1] || '';
+const json = (o, status = 200, cookies = []) => { const h = new Headers({ 'content-type': 'application/json', 'cache-control': 'no-store' }); cookies.forEach(c => h.append('set-cookie', c)); return new Response(JSON.stringify(o), { status, headers: h }); };
+const go = (to, cookies = []) => { const h = new Headers({ location: to, 'cache-control': 'no-store' }); cookies.forEach(c => h.append('set-cookie', c)); return new Response(null, { status: 302, headers: h }); };
+const ask = async p => { const r = await fetch(WEB()+'/login/oauth/access_token', { method: 'POST', headers: { accept: 'application/json', 'content-type': 'application/json' }, body: JSON.stringify({ client_id: E('GITHUB_CLIENT_ID'), client_secret: E('GITHUB_CLIENT_SECRET'), ...p }) }); return r.ok ? r.json() : {}; };
+const HALF_YEAR = 15552000;
+
+export default async q => {
+  const u = new URL(q.url), at = u.pathname.replace(/^\/api\//, ''), back = u.origin+'/api/callback';
+  if (!E('GITHUB_CLIENT_ID') || !E('GITHUB_CLIENT_SECRET')) return json({ error: 'setup' }, 503);
+  if (at === 'login' && q.method === 'GET') {
+    const state = b64(randomBytes(24)), proof = b64(randomBytes(40)), p = new URLSearchParams({ client_id: E('GITHUB_CLIENT_ID'), redirect_uri: back, state, code_challenge: b64(createHash('sha256').update(proof).digest()), code_challenge_method: 'S256' });
+    return go(`${WEB()}/login/oauth/authorize?${p}`, [cookie('vzn_try', `${state}.${proof}`, 600, 'Lax')]);
+  }
+  if (at === 'callback' && q.method === 'GET') {
+    const [state, proof] = read(q, 'vzn_try').split('.'), drop = cookie('vzn_try', '', 0, 'Lax');
+    if (!state || state !== u.searchParams.get('state') || !u.searchParams.get('code')) return go('/#/signin/no', [drop]);
+    const t = await ask({ code: u.searchParams.get('code'), redirect_uri: back, code_verifier: proof });
+    return t.refresh_token ? go('/', [drop, cookie('vzn_key', t.refresh_token, t.refresh_token_expires_in || HALF_YEAR, 'Strict')]) : go('/#/signin/no', [drop]);
+  }
+  // everything below is only for the app itself, not for other websites
+  if (q.headers.get('sec-fetch-site') !== 'same-origin') return json({ error: 'no' }, 403);
+  if (at === 'token' && q.method === 'POST') {
+    const key = read(q, 'vzn_key'); if (!key) return json({ error: 'signin' }, 401);
+    let t; try { t = await ask({ grant_type: 'refresh_token', refresh_token: key }); } catch { return json({ error: 'github' }, 502); }
+    if (!t.access_token) return t.error ? json({ error: 'signin' }, 401, [cookie('vzn_key', '', 0, 'Strict')]) : json({ error: 'github' }, 502);
+    return json({ token: t.access_token, seconds: t.expires_in || 28800, repo: E('GITHUB_REPO') || 'visionbyead/vznead', branch: E('PUBLISH_BRANCH') || 'main', api: E('GITHUB_API') || 'https://api.github.com', site: E('SITE_CHECK') || 'https://visionbyead.com' }, 200, t.refresh_token ? [cookie('vzn_key', t.refresh_token, t.refresh_token_expires_in || HALF_YEAR, 'Strict')] : []);
+  }
+  if (at === 'logout' && q.method === 'POST') return json({ ok: 1 }, 200, [cookie('vzn_key', '', 0, 'Strict')]);
+  if (at === 'still' && q.method === 'GET') {
+    const id = u.searchParams.get('id') || ''; if (!read(q, 'vzn_key')) return json({ error: 'signin' }, 401); if (!/^[\w-]{11}$/.test(id)) return json({ error: 'id' }, 400);
+    for (const n of ['maxresdefault', 'sddefault', 'hqdefault']) { const r = await fetch(`https://i.ytimg.com/vi/${id}/${n}.jpg`); if (r.ok) return new Response(await r.arrayBuffer(), { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=3600' } }); }
+    return json({ error: 'none' }, 404);
+  }
+  return json({ error: 'nothing here' }, 404);
+};

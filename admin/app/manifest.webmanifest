@@ -1,0 +1,1 @@
+{ "name": "VZN.EAD Admin", "short_name": "VZN.EAD Admin", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#07150d", "theme_color": "#07150d", "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }, { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

@@ -1,0 +1,28 @@
+{
+  "title": "Sosa",
+  "order": 10,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Sound design"
+  ],
+  "credits": {
+    "Client": "Spec ad for Sosa",
+    "Director": "Director AAJ"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "thumb": "thumb.mp4",
+  "films": [
+    {
+      "youtube": "RLL7-msH_zI",
+      "uploaded": ""
+    }
+  ],
+  "selects": []
+}

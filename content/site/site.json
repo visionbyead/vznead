@@ -1,0 +1,125 @@
+{
+  "reel": {
+    "year": 2026,
+    "youtube": "",
+    "file": "site/reel.mp4"
+  },
+  "home": [
+    "the-four",
+    "martell",
+    "native-tea",
+    "synthesis"
+  ],
+  "links": {
+    "instagram": "https://instagram.com/vzn.ead",
+    "instagramName": "@vzn.ead",
+    "instagram2": "",
+    "instagram2Name": "",
+    "whatsapp": "",
+    "tiktok": "",
+    "phone": "",
+    "email": ""
+  },
+  "form": "https://formspree.io/f/xzdakawj",
+  "logos": [
+    {
+      "file": "logos/nff.png",
+      "name": "Nigeria Football Federation"
+    },
+    {
+      "file": "logos/martell.png",
+      "name": "Martell",
+      "white": true
+    },
+    {
+      "file": "logos/spiro.png",
+      "name": "Spiro"
+    },
+    {
+      "file": "logos/lib.png",
+      "name": "Love in the Boulevard"
+    },
+    {
+      "file": "logos/tedx.png",
+      "name": "TEDx Covenant University"
+    },
+    {
+      "file": "logos/winner.png",
+      "name": "Living Faith Church"
+    },
+    {
+      "file": "logos/haze.png",
+      "name": "Haze Couture"
+    }
+  ],
+  "agencyHero": [
+    "projects/creative-playground/thumb.mp4",
+    "projects/snctfd/thumb.mp4",
+    "projects/tedx/thumb.mp4",
+    "projects/haze-couture/thumb.mp4",
+    "projects/greatness/thumb.mp4"
+  ],
+  "agency": [
+    {
+      "id": "motion",
+      "title": "Motion graphics",
+      "text": "Titles, kinetic type and logo animation.",
+      "still": "site/agency-motion.webp",
+      "clip": "projects/snctfd/thumb.mp4",
+      "seoTitle": "Motion graphics in Lagos",
+      "seoText": "Motion graphics in Lagos: titles, kinetic type and logo animation for films, brands and social. See real projects and ask for yours."
+    },
+    {
+      "id": "design",
+      "title": "Graphic design",
+      "text": "Flyers, covers, posters and social kits.",
+      "still": "site/agency-design.webp",
+      "seoTitle": "Graphic design in Lagos: flyers, covers, posters",
+      "seoText": "Graphic design in Lagos: flyers, covers, posters and social kits, made by the same team that makes your video."
+    },
+    {
+      "id": "events",
+      "title": "Events",
+      "text": "Highlights from conferences, parties and community days.",
+      "still": "site/agency-events.webp",
+      "clip": "projects/tedx/thumb.mp4",
+      "seoTitle": "Event highlight videos in Lagos",
+      "seoText": "Event highlight videos in Lagos for weddings, conferences and parties, with reels cut from the same footage. See TEDx and Creative Playground."
+    },
+    {
+      "id": "social",
+      "title": "Social reels",
+      "text": "Vertical cuts for Instagram, TikTok and Shorts.",
+      "still": "site/agency-social.webp",
+      "clip": "projects/batcave/thumb.mp4",
+      "seoTitle": "Reels, TikTok and Shorts editing in Lagos",
+      "seoText": "Vertical video editing in Lagos for Instagram Reels, TikTok and YouTube Shorts. See real reels and ask for a weekly or monthly set."
+    },
+    {
+      "id": "youtube",
+      "title": "YouTube videos",
+      "text": "Edits for channels, interviews and long-form.",
+      "still": "site/agency-youtube.webp",
+      "seoTitle": "YouTube video editing in Lagos",
+      "seoText": "YouTube video editing in Lagos for channels, interviews and long-form videos. Tell us about your channel and how often you post."
+    },
+    {
+      "id": "ai",
+      "title": "AI videos",
+      "text": "Shots and short films made with AI.",
+      "still": "site/agency-ai.webp",
+      "clip": "projects/haze-couture/thumb.mp4",
+      "seoTitle": "AI video production in Lagos",
+      "seoText": "AI videos, shots and short films from Lagos, directed, edited and sound designed by people. See the Haze Couture film."
+    },
+    {
+      "id": "vfx",
+      "title": "VFX and CGI",
+      "text": "Clean-up, effects and things that were never there.",
+      "still": "site/agency-vfx.webp",
+      "clip": "projects/greatness/thumb.mp4",
+      "seoTitle": "VFX and CGI in Lagos",
+      "seoText": "VFX and CGI in Lagos for commercials, films and social videos: clean-up, effects and finishing. See real projects and ask for yours."
+    }
+  ]
+}

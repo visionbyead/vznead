@@ -1,0 +1,39 @@
+{
+  "title": "Block Traders Academy",
+  "order": 5,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "Editing",
+    "Sound design",
+    "Colour grading",
+    "VFX"
+  ],
+  "credits": {
+    "Client": "Block Traders Academy",
+    "Director": "Director Fred"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "thumb": "thumb.mp4",
+  "films": [
+    {
+      "youtube": "r1VOo1XsOj8",
+      "uploaded": ""
+    }
+  ],
+  "selects": [
+    "select-1.webp",
+    "select-2.mp4",
+    "select-3.webp",
+    "select-4.mp4",
+    "select-5.webp",
+    "select-6.mp4"
+  ]
+}

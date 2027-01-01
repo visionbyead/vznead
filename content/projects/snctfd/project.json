@@ -1,0 +1,39 @@
+{
+  "title": "SNCTFD",
+  "order": 12,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Editing",
+    "Sound design",
+    "VFX"
+  ],
+  "credits": {
+    "Client": "SNCTFD",
+    "Director": "Diekoreoluwa"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 30%",
+  "thumb": "thumb.mp4",
+  "tint": "#14141f",
+  "films": [
+    {
+      "youtube": "NflWqHPPWQU",
+      "uploaded": ""
+    }
+  ],
+  "selects": [
+    "select-1.webp",
+    "select-2.mp4",
+    "select-3.webp",
+    "select-4.mp4",
+    "select-5.webp",
+    "select-6.mp4"
+  ]
+}

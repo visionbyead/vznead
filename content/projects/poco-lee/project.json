@@ -1,0 +1,37 @@
+{
+  "title": "Poco Lee x Andrey Finance",
+  "order": 15,
+  "year": 2026,
+  "type": "commercial",
+  "roles": [
+    "Sound design",
+    "VFX"
+  ],
+  "credits": {
+    "Client": "Andrey Finance"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "thumb": "thumb.mp4",
+  "tint": "#0f1820",
+  "films": [
+    {
+      "youtube": "NGB9uBLSrlg",
+      "uploaded": ""
+    }
+  ],
+  "selects": [
+    "select-1.webp",
+    "select-2.mp4",
+    "select-3.webp",
+    "select-4.mp4",
+    "select-5.webp",
+    "select-6.mp4"
+  ]
+}

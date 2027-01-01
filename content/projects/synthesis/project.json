@@ -1,0 +1,29 @@
+{
+  "title": "Synthesis",
+  "order": 20,
+  "year": 2026,
+  "type": "fashion",
+  "roles": [
+    "Sound design"
+  ],
+  "credits": {
+    "Client": "Tracydee",
+    "Director": "Traydee",
+    "Post-production": "Computerpeter Studio"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 30%",
+  "thumb": "thumb.mp4",
+  "films": [
+    {
+      "youtube": "oSIcb-oZQDw",
+      "uploaded": ""
+    }
+  ],
+  "selects": []
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Greatness",
+  "order": 11,
+  "year": 2026,
+  "type": "personal",
+  "roles": [
+    "Direction",
+    "Shooting",
+    "Sound design",
+    "VFX"
+  ],
+  "credits": {
+    "Made with": "Premiere Pro, After Effects"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits",
+    "selects"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "thumb": "thumb.mp4",
+  "tint": "#0d1a08",
+  "films": [
+    {
+      "youtube": "YwXyjaDcdVs",
+      "uploaded": ""
+    }
+  ],
+  "selects": [
+    "select-1.webp",
+    "select-2.mp4",
+    "select-3.webp",
+    "select-4.mp4",
+    "select-5.mp4",
+    "select-6.webp"
+  ],
+  "agency": [
+    {
+      "kind": "vfx",
+      "film": 0
+    },
+    {
+      "kind": "vfx",
+      "clip": "select-2.mp4",
+      "instagram": ""
+    },
+    {
+      "kind": "vfx",
+      "clip": "select-4.mp4",
+      "instagram": ""
+    },
+    {
+      "kind": "vfx",
+      "clip": "select-5.mp4",
+      "instagram": ""
+    }
+  ]
+}

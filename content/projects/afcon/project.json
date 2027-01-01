@@ -1,0 +1,29 @@
+{
+  "title": "AFCON 2025",
+  "order": 4,
+  "year": 2025,
+  "type": "commercial",
+  "roles": [
+    "Sound design",
+    "Offline edit"
+  ],
+  "credits": {
+    "Client": "Nigeria Football Federation",
+    "Director": "Timilehin Oyintoke"
+  },
+  "about": "",
+  "show": [
+    "about",
+    "credits"
+  ],
+  "cover": "cover.webp",
+  "focus": "50% 50%",
+  "thumb": "thumb.mp4",
+  "films": [
+    {
+      "youtube": "a2yTqP1oANs",
+      "uploaded": ""
+    }
+  ],
+  "selects": []
+}
