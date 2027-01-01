@@ -2,7 +2,7 @@
 [build]
   command = "node build.mjs"
   publish = "dist/live"
-  # the admin app does not need a new version when only projects changed
-  ignore = "test \"$SITE\" = admin && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- admin build.mjs src/dither.js netlify.toml"
+  # going live costs credits, so a site that did not change is not built again
+  ignore = "node skip.mjs"
 [functions]
   directory = "admin/functions"

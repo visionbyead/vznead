@@ -45,8 +45,9 @@ window.gh = (() => {
   };
   // puts the site back as it was, as a new commit, but only if nothing came after
   const undo = async r => { const a = await ready(); if ((await call('/git/ref/heads/'+a.branch)).object.sha !== r.head) throw err('later', 'Something newer was published after this, so it cannot be undone here'); const c = await call('/git/commits', { method: 'POST', body: { message: 'Undo the last change, from VZN.EAD Admin', tree: r.wasTree, parents: [r.head] } }); await call('/git/refs/heads/'+a.branch, { method: 'PATCH', body: { sha: c.sha, force: false } }); return c.sha; };
-  // the site says which version it is, so this knows when yours is really live
-  const live = async (head, since, stop) => { const a = await ready(); for (const t0 = Date.now(); Date.now()-t0 < 9e5 && !stop();) { try { const v = await (await fetch(a.site+'/version.json?'+Date.now(), { cache: 'no-store' })).json(); if (v.commit === head || v.at > since+6e5) return true; } catch {} await new Promise(ok => setTimeout(ok, a.site.includes('localhost') ? 700 : 5000)); } return false; };
+  // the sites say which version they are, so this knows when yours is really live. Only the sites that changed are built
+  const live = async (head, since, stop, need = ['main']) => { const a = await ready(), at = { main: a.site, agency: a.site.includes('localhost') ? 'http://localhost:4193' : 'https://agency.visionbyead.com' }, left = new Set(need); let first = 0;
+    for (const t0 = Date.now(); Date.now()-t0 < 9e5 && !stop();) { for (const s of [...left]) try { const v = await (await fetch(at[s]+'/version.json?'+Date.now(), { cache: 'no-store' })).json(); if (v.commit === head || v.at > since+6e5) { left.delete(s); first ||= Date.now(); } } catch {} if (!left.size || first && Date.now()-first > 18e4) return true; await new Promise(ok => setTimeout(ok, a.site.includes('localhost') ? 700 : 5000)); } return false; };
   const still = async id => { await ready(); let r; try { r = await fetch('/api/still?id='+id); } catch { throw err('offline', 'The internet dropped'); } if (!r.ok) throw err('still', 'YouTube has no picture for that video yet. Add a still'); return r.blob(); };
   return { ready, allowed, pull, save, undo, live, blob, still, out: async () => { auth = null; await fetch('/api/logout', { method: 'POST' }); }, get site() { return auth && auth.site; } };
 })();
