@@ -6,6 +6,8 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 import { serve } from '../static.mjs'; import { buildAdmin } from '../build.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), P = path.join(root, '.practice'), R = path.join(P, 'repo.git'), SITE = path.join(P, 'site'), GH = 'http://localhost:4191';
 Object.assign(process.env, { GITHUB_CLIENT_ID: 'practice', GITHUB_CLIENT_SECRET: 'practice', GITHUB_WEB: GH, GITHUB_API: GH, SITE_CHECK: 'http://localhost:4192', PUBLISH_BRANCH: 'main', ADMIN_LOGINS: 'practice' });
+// to see real numbers in the practice admin, put the Umami share address in .practice/stats.txt
+try { process.env.UMAMI_SHARE = fs.readFileSync(path.join(P, 'stats.txt'), 'utf8').trim(); } catch {}
 const env = { ...process.env, GIT_DIR: R, GIT_AUTHOR_NAME: 'Practice', GIT_AUTHOR_EMAIL: 'practice@example.com', GIT_COMMITTER_NAME: 'Practice', GIT_COMMITTER_EMAIL: 'practice@example.com', GIT_CONFIG_GLOBAL: '/dev/null' };
 const git = (a, o = {}) => execFileSync('git', a, { maxBuffer: 1e9, ...o, env: { ...env, ...o.env } }), txt = (...a) => git(a).toString().trim();
 if (process.argv.includes('--fresh')) fs.rmSync(P, { recursive: true, force: true });

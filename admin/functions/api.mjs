@@ -36,7 +36,7 @@ export default async q => {
     const key = read(q, 'vzn_key'); if (!key) return json({ error: 'signin' }, 401);
     let t; try { t = await ask({ grant_type: 'refresh_token', refresh_token: key }); } catch { return json({ error: 'github' }, 502); }
     if (!t.access_token) return t.error ? json({ error: 'signin' }, 401, [cookie('vzn_key', '', 0, 'Strict')]) : json({ error: 'github' }, 502);
-    return json({ token: t.access_token, seconds: t.expires_in || 28800, repo: REPO(), branch: E('PUBLISH_BRANCH') || 'main', api: API(), site: E('SITE_CHECK') || 'https://visionbyead.com' }, 200, t.refresh_token ? [cookie('vzn_key', t.refresh_token, t.refresh_token_expires_in || HALF_YEAR, 'Strict')] : []);
+    return json({ token: t.access_token, seconds: t.expires_in || 28800, repo: REPO(), branch: E('PUBLISH_BRANCH') || 'main', api: API(), site: E('SITE_CHECK') || 'https://visionbyead.com', stats: E('UMAMI_SHARE') }, 200, t.refresh_token ? [cookie('vzn_key', t.refresh_token, t.refresh_token_expires_in || HALF_YEAR, 'Strict')] : []);
   }
   if (at === 'logout' && q.method === 'POST') { // using the long-lived key once more makes it worthless, then the new one is cancelled
     const key = read(q, 'vzn_key'); if (key) { const t = await ask({ grant_type: 'refresh_token', refresh_token: key }).catch(() => ({})); if (t.access_token) await cancel(t.access_token); }

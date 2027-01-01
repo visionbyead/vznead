@@ -38,4 +38,6 @@ Visits are counted by [Umami](https://cloud.umami.is) without cookies, on both s
 
 `build.mjs` writes the protections each site sends (`_headers`). The browser only runs code from the site itself, YouTube and Umami. If you ever add another outside service, add its address to `rules` there, or the browser will block it. `node serve.mjs` shows the site with the same protections.
 
+The admin's Visitors page shows Umami's share page. Its address is the variable `UMAMI_SHARE` on the admin site on Netlify, never in this repo, because anyone who has it can see the numbers. To stop it, delete the share link in Umami, under the website's settings.
+
 Only the GitHub account that owns the repo can open the admin. To let in someone else, add `ADMIN_LOGINS` to the admin site on Netlify (GitHub names, with commas).
