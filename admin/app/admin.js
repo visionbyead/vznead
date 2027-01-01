@@ -70,7 +70,9 @@ const posters = new WeakMap(), posterUrl = f => { if (!f.poster) return ''; if (
 const getRoom = async () => { if (!filmsAt() || !online() || !signed) return; try { room = await window.gh.room(filmsAt()); roomWhy = ''; window.store.set('room', room).catch(() => {}); } catch (e) { roomWhy = e.message; } paintRoom(); }; let roomWhy = '';
 
 // keeping unfinished work
-const pack = d => ({ ...d, src: d.src ? { ...d.src, url: '' } : undefined, films: d.films.filter(f => !f.busy), items: d.items.filter(f => !f.busy).map(({ url, ...f }) => f) }), unpack = d => ({ ...d, items: d.items.map(f => f.blob ? { ...f, url: URL.createObjectURL(f.blob) } : f) });
+// a stored film put in a draft before this version was live was locked, so the older version could not publish it without the film
+const freed = ({ hold, ...f }) => { if (hold) { f.kind ||= hold; delete f.file; } return f; };
+const pack = d => ({ ...d, src: d.src ? { ...d.src, url: '' } : undefined, films: d.films.filter(f => !f.busy), items: d.items.filter(f => !f.busy).map(({ url, ...f }) => f) }), unpack = d => ({ ...d, films: d.films.map(freed), items: d.items.map(f => f.blob ? { ...f, url: URL.createObjectURL(f.blob) } : f) });
 const timers = {}, keep = () => { const k = keyOf(d), x = d; if (d.state === 'waiting') d.state = 'edit'; d.error = ''; W.set(k, x); clearTimeout(timers[k]); timers[k] = setTimeout(() => { if (W.get(k) === x) window.store.set('w:'+k, pack(x)).catch(failed); }, 250); };
 const store = x => { clearTimeout(timers[keyOf(x)]); W.set(keyOf(x), x); return window.store.set('w:'+keyOf(x), pack(x)).catch(failed); }, drop = k => { clearTimeout(timers[k]); W.delete(k); return window.store.del('w:'+k).catch(() => {}); };
 const keepHome = () => window.store.set('home', home).catch(failed);
