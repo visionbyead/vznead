@@ -20,7 +20,8 @@
   "films": [
     {
       "video": "godark.mp4",
-      "uploaded": "2027-01-01"
+      "uploaded": "2027-01-01",
+      "title": "GoDark Ad"
     }
   ],
   "selects": [

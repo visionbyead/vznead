@@ -20,7 +20,8 @@
   "films": [
     {
       "video": "chairlink.mp4",
-      "uploaded": "2027-01-01"
+      "uploaded": "2027-01-01",
+      "title": "ChairLink Ad"
     }
   ],
   "selects": [

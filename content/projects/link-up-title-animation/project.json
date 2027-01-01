@@ -20,7 +20,8 @@
   "films": [
     {
       "video": "link-up.mp4",
-      "uploaded": "2027-01-01"
+      "uploaded": "2027-01-01",
+      "title": "Link Up Title Animation"
     }
   ],
   "selects": [

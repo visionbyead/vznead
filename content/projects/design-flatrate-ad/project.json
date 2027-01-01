@@ -18,7 +18,8 @@
   "films": [
     {
       "video": "flatrate.mp4",
-      "uploaded": "2027-01-01"
+      "uploaded": "2027-01-01",
+      "title": "Design Flatrate Ad"
     }
   ],
   "selects": [

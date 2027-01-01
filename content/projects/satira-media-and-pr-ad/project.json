@@ -20,7 +20,8 @@
   "films": [
     {
       "video": "satira.mp4",
-      "uploaded": "2027-01-01"
+      "uploaded": "2027-01-01",
+      "title": "Satira Media and PR Ad"
     }
   ],
   "selects": [

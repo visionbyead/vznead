@@ -21,26 +21,14 @@
     {
       "video": "forex-expo-opener.mp4",
       "uploaded": "2027-01-01",
-      "still": "film-1.webp",
-      "title": "Opener"
+      "title": "Opener",
+      "still": "film-1.webp"
     },
     {
       "video": "forex-expo-speaker.mp4",
       "uploaded": "2027-01-01",
-      "still": "film-2.webp",
-      "title": "Speaker intro"
-    },
-    {
-      "video": "forex-millionaire-expo-26-mydil6sc.mp4",
-      "uploaded": "2027-01-01",
-      "still": "film-3.webp",
-      "title": "Opener"
-    },
-    {
-      "video": "forex-millionaire-expo-26-mydilf8e.mp4",
-      "uploaded": "2027-01-01",
-      "still": "film-4.webp",
-      "title": "Speaker intro"
+      "title": "Speaker intro",
+      "still": "film-2.webp"
     }
   ],
   "selects": [
@@ -56,14 +44,6 @@
     {
       "kind": "motion",
       "film": 1
-    },
-    {
-      "kind": "motion",
-      "film": 2
-    },
-    {
-      "kind": "motion",
-      "film": 3
     }
   ],
   "home": "agency-only"

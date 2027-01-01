@@ -1,7 +1,7 @@
 {
   "reel": {
     "year": 2026,
-    "youtube": "",
+    "youtube": "xuAJzcmix3Y",
     "file": "site/reel.mp4"
   },
   "home": [
@@ -23,13 +23,17 @@
   "form": "https://formspree.io/f/xzdakawj",
   "logos": [
     {
-      "file": "logos/nff.png",
-      "name": "Nigeria Football Federation"
-    },
-    {
       "file": "logos/martell.png",
       "name": "Martell",
       "white": true
+    },
+    {
+      "file": "logos/pepsi-mydcn6xm.png",
+      "name": "Pepsi"
+    },
+    {
+      "file": "logos/nff.png",
+      "name": "Nigeria Football Federation"
     },
     {
       "file": "logos/spiro.png",
@@ -50,10 +54,6 @@
     {
       "file": "logos/haze.png",
       "name": "Haze Couture"
-    },
-    {
-      "file": "logos/pepsi-mydcn6xm.png",
-      "name": "Pepsi"
     }
   ],
   "agencyHero": [
@@ -91,15 +91,6 @@
       "seoText": "YouTube video editing in Lagos for channels, interviews and long-form videos. Tell us about your channel and how often you post."
     },
     {
-      "id": "ai",
-      "title": "AI videos",
-      "text": "Shots and short films made with AI.",
-      "still": "site/agency-ai.webp",
-      "clip": "projects/haze-couture/thumb.mp4",
-      "seoTitle": "AI video production in Lagos",
-      "seoText": "AI videos, shots and short films from Lagos, directed, edited and sound designed by people. See the Haze Couture film."
-    },
-    {
       "id": "social",
       "title": "Social reels",
       "text": "Vertical cuts for Instagram, TikTok and Shorts.",
@@ -109,12 +100,13 @@
       "seoText": "Vertical video editing in Lagos for Instagram Reels, TikTok and YouTube Shorts. See real reels and ask for a weekly or monthly set."
     },
     {
-      "id": "design",
-      "title": "Graphic design",
-      "text": "Flyers, covers, posters and social kits.",
-      "still": "site/agency-design.webp",
-      "seoTitle": "Graphic design in Lagos: flyers, covers, posters",
-      "seoText": "Graphic design in Lagos: flyers, covers, posters and social kits, made by the same team that makes your video."
+      "id": "ai",
+      "title": "AI videos",
+      "text": "Shots and short films made with AI.",
+      "still": "site/agency-ai.webp",
+      "clip": "projects/haze-couture/thumb.mp4",
+      "seoTitle": "AI video production in Lagos",
+      "seoText": "AI videos, shots and short films from Lagos, directed, edited and sound designed by people. See the Haze Couture film."
     },
     {
       "id": "vfx",
@@ -123,7 +115,17 @@
       "still": "site/agency-motion.webp",
       "clip": "projects/snctfd/thumb.mp4",
       "seoTitle": "VFX and CGI in Lagos",
-      "seoText": "VFX and CGI in Lagos for commercials, films and social videos: clean-up, effects and finishing. See real projects and ask for yours."
+      "seoText": "VFX and CGI in Lagos for commercials, films and social videos: clean-up, effects and finishing. See real projects and ask for yours.",
+      "off": true
+    },
+    {
+      "id": "design",
+      "title": "Graphic design",
+      "text": "Flyers, covers, posters and social kits.",
+      "still": "site/agency-design.webp",
+      "seoTitle": "Graphic design in Lagos: flyers, covers, posters",
+      "seoText": "Graphic design in Lagos: flyers, covers, posters and social kits, made by the same team that makes your video.",
+      "off": true
     }
   ],
   "filmsAt": "https://vznead-films.visionbyead-232.workers.dev"
