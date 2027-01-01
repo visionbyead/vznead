@@ -109,12 +109,6 @@ const viewer = btn => {
   live = { end: () => {}, toggle: () => {}, skip: s => go(Math.sign(s)) }; q('.x').onclick = close; go(0); q('.x').focus();
 };
 
-// the reel on YouTube as the hero background: silent, looping, fades in over the still once it is really playing
-const yb = app.querySelector('.yb');
-if (yb && !calm) yt().then(Y => { const id = yb.dataset.yt, y = new Y.Player('yb', { host: 'https://www.youtube-nocookie.com', videoId: id, playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, loop: 1, playlist: id, playsinline: 1, rel: 0, iv_load_policy: 3, origin: location.origin }, events: {
-  onReady: () => { y.mute(); y.playVideo(); new IntersectionObserver(([e]) => e.isIntersecting && !playing() ? y.playVideo() : y.pauseVideo()).observe(app.querySelector('.hero')); },
-  onStateChange: e => { if (e.data === 1) setTimeout(() => yb.classList.add('on'), 400); } } }); }, () => {});
-
 // moving thumbnails, clips that play while you can see them, and the glass logo (heavy, so it is fetched last)
 app.querySelectorAll('[data-vs]').forEach(e => { if (phone) e.dataset.v = e.dataset.vs; });
 if (window.dither) window.dither(app, { calm, paused: playing });
@@ -124,7 +118,7 @@ app.querySelectorAll('[data-lazy]').forEach(v => lz.observe(v));
 setInterval(() => { if (calm || document.hidden || playing()) return; app.querySelectorAll('video[data-lazy]').forEach(v => { if (!v.src) return; const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) window.keepPlaying(v); }); }, 500);
 const script = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = no; document.head.append(e); });
 const gc = $('gc');
-if (gc) { const go = () => script(document.body.dataset.three).then(() => script(document.body.dataset.hero)).then(() => window.glassHero(gc, { mode: 'reel', clip: phone ? gc.dataset.clipS : gc.dataset.clip, still: gc.dataset.still, behind: !!yb, calm, at: () => ({ x: 0, y: .11, s: 1 }), paused: playing })).catch(() => gc.remove()); document.readyState === 'complete' ? go() : addEventListener('load', go); }
+if (gc) { const go = () => script(document.body.dataset.three).then(() => script(document.body.dataset.hero)).then(() => window.glassHero(gc, { mode: 'reel', clip: phone ? gc.dataset.clipS : gc.dataset.clip, still: gc.dataset.still, calm, at: () => ({ x: 0, y: .11, s: 1 }), paused: playing })).catch(() => gc.remove()); document.readyState === 'complete' ? go() : addEventListener('load', go); }
 liquid(); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(liquid, 250); });
 
 // portfolio filters: type and role work together, and the choice stays in the address so Back keeps it

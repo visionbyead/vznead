@@ -4,6 +4,8 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 const { SITE = 'main', CONTEXT, CACHED_COMMIT_REF: was, COMMIT_REF: now } = process.env, build = m => { console.log(`${SITE}: building, ${m}`); process.exit(1); };
 if (CONTEXT && CONTEXT !== 'production') build('this is a preview');
 if (!was || !now || was === now) build('there is nothing to compare with');
+// a content update sent from the admin never needs a new admin. New admin code goes live with Trigger deploy, so this only looks at updates sent just now
+if (SITE === 'admin') { try { const [at, m] = execFileSync('git', ['log', '-1', '--format=%ct|%s', now]).toString().split('|'); if (m.startsWith('Update: ') && Date.now()/1000-at < 300) { console.log('admin: a content update, skipped'); process.exit(0); } } catch { /* carry on and compare */ } }
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'skip-'));
 const made = ref => {
   const dir = path.join(tmp, ref); fs.mkdirSync(dir); const tar = path.join(tmp, ref+'.tar'), env = { ...process.env, NETLIFY: 'true', SITE, COMMIT_REF: '' };
