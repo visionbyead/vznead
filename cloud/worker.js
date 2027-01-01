@@ -1,4 +1,4 @@
-// The full films, kept in Cloudflare R2. Anyone can play one. Only the owner, signed in to VZN.EAD Admin, can add one or see the list. Nothing here can delete or replace a film.
+// The full films, kept in Cloudflare R2. Anyone can play one. Only the owner, signed in to VZN.EAD Admin, can add one, see the list or delete one. A stored film can never be replaced by another.
 // Every limit stops well before the free plan ends. They are checked here, so nothing in a browser can get past them:
 //   storage   stops at 8 GB     (free: 10 GB)
 //   uploads   stops at 300 films a month, about 15,000 operations     (free: 1 million)
@@ -24,6 +24,8 @@ const admin = async (q, env, u, at) => {
   const name = u.searchParams.get('name') || '', id = u.searchParams.get('id') || ''; if (!NAME.test(name)) return send({ error: 'name' }, 400);
   if (at === 'start' && q.method === 'POST') { const size = +u.searchParams.get('size'); if (!(size > 0 && size <= EACH)) return send({ error: 'big' }, 413); const now = await usage(env); if (now.films.some(f => f.name === name)) return send({ error: 'taken' }, 409); if (now.used+size > ROOM) return send({ error: 'full', ...now }, 507); if (now.month >= MONTH) return send({ error: 'month', ...now }, 429);
     return send({ id: (await env.FILMS.createMultipartUpload(name, { httpMetadata: { contentType: 'video/mp4' } })).uploadId }); }
+  // the admin only offers this for a film that no project on the site and no draft uses
+  if (at === 'delete' && q.method === 'POST') { if (!await env.FILMS.head(name)) return send({ error: 'gone', usage: await usage(env) }, 404); await env.FILMS.delete(name); return send({ usage: await usage(env) }); }
   if (!id) return send({ error: 'id' }, 400); const up = env.FILMS.resumeMultipartUpload(name, id);
   if (at === 'part' && q.method === 'PUT') { const n = +u.searchParams.get('n'), size = +q.headers.get('content-length'); if (!(n >= 1 && n <= EACH/PART && Number.isInteger(n) && size > 0 && size <= PART)) return send({ error: 'part' }, 400); const p = await up.uploadPart(n, q.body); return send({ partNumber: p.partNumber, etag: p.etag }); }
   if (at === 'stop' && q.method === 'POST') { await up.abort(); return send({ ok: 1 }); }

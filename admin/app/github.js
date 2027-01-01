@@ -57,5 +57,6 @@ window.gh = (() => {
   const film = async (at, name, blob, step = () => {}) => {
     const q = `name=${name}`, { id } = await cloud(at, `start?${q}&size=${blob.size}`, { method: 'POST' }, 0), PART = 6e6, n = Math.ceil(blob.size/PART), u = `${q}&id=${encodeURIComponent(id)}`; let k = 0;
     try { const parts = await many(Array.from({ length: n }, (_, i) => i), 3, async i => { const p = await cloud(at, `part?${u}&n=${i+1}`, { method: 'PUT', body: blob.slice(i*PART, (i+1)*PART) }); step(++k/n); return p; }); return await cloud(at, `done?${u}`, { method: 'POST', body: JSON.stringify(parts) }, 0); } catch (e) { cloud(at, `stop?${u}`, { method: 'POST' }, 0).catch(() => {}); throw e; } };
-  return { room, film, ready, allowed, pull, save, undo, live, blob, still, out: async () => { auth = null; await fetch('/api/logout', { method: 'POST' }); }, get site() { return auth && auth.site; }, get stats() { return auth && auth.stats; } };
+  const drop = async (at, name) => { try { return (await cloud(at, `delete?name=${name}`, { method: 'POST' })).usage; } catch (e) { if (e.code === 'gone') return room(at); throw e; } };
+  return { room, film, drop, ready, allowed, pull, save, undo, live, blob, still, out: async () => { auth = null; await fetch('/api/logout', { method: 'POST' }); }, get site() { return auth && auth.site; }, get stats() { return auth && auth.stats; } };
 })();
