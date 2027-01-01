@@ -1,3 +1,4 @@
 dist/
 .practice/
 .DS_Store
+node_modules/
